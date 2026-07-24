@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DRAGO AMERICA · Panel Comercial 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F2EFE6;--bg-soft:#E9E4D6;--card:#FFFFFF;--card-pure:#FFFFFF;
+  --ink:#1A1916;--ink-2:#4F4A40;--ink-3:#8A8478;--line:#E2DDD0;--line-2:#D2CBB9;
+  --clay:#C75634;--clay-2:#E07A4E;--clay-soft:#E8C9B8;--clay-bg:#FBEDE4;--terra:#A8412A;
+  --sage:#5E8A66;--sage-bg:#E7F1E8;
+  --gold:#C99237;--gold-bg:#FAF1DC;
+  --slate:#46707C;--slate-bg:#E6F0F2;
+  --plum:#8E5A72;--plum-bg:#F6E9F0;
+  --pos:#3E8E4E;--neg:#C0392B;--warn:#C7902B;
+  --green-bg:#E5F1E6;--yellow-bg:#FBF1D8;--red-bg:#F9E3DC;
+  --radius:15px;--shadow:0 1px 2px rgba(40,32,20,.05),0 10px 30px rgba(40,32,20,.07);
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding:24px 22px 70px;font-size:15px}
+.wrap{max-width:1200px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums}
+
+/* Topbar */
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.topbar h1{font-family:'Fraunces',Georgia,serif;font-size:2.2rem;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.topbar h1 .accent{color:var(--clay)}
+.topbar p{color:var(--ink-2);font-size:.92rem;margin-top:8px;max-width:640px}
+.topbar .meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font-size:.78rem;font-weight:600;border:1px solid var(--line-2)}
+.chip-clay{background:var(--clay);color:#fff;border-color:var(--clay)}
+.chip-plain{background:var(--card-pure);color:var(--ink-2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sage);display:inline-block}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:4px}
+
+/* Filtros */
+.filters{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);margin-bottom:14px}
+.filters .fhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.filters .fhead .t{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem}
+.ylink{font-size:.76rem;color:var(--clay);cursor:pointer;font-weight:600;margin-left:14px}
+.mrow{display:flex;gap:8px;flex-wrap:wrap}
+.mbtn{cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:600;padding:8px 17px;border-radius:9px;border:1.5px solid var(--line-2);background:var(--card-pure);color:var(--ink-2);transition:all .13s;user-select:none}
+.mbtn:hover{border-color:var(--clay)}
+.mbtn.on{background:var(--clay);color:#fff;border-color:var(--clay);box-shadow:0 2px 7px rgba(199,86,52,.30)}
+.hint{font-size:.8rem;color:var(--ink-3);margin-bottom:24px;padding-left:2px}
+
+/* Pestañas (tabs) */
+.tabnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px;border-bottom:2px solid var(--line);padding-bottom:0}
+.tabbtn{cursor:pointer;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:700;padding:11px 22px;border:none;background:none;color:var(--ink-3);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+.tabbtn:hover{color:var(--ink-2)}
+.tabbtn.on{color:var(--clay);border-bottom-color:var(--clay)}
+.tabbtn .tabtag{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg-soft);color:var(--ink-2)}
+.tabbtn.on .tabtag{background:var(--clay);color:#fff}
+.tabpane{display:none;animation:fadein .25s ease}
+.tabpane.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Tarjetas mini de inventario */
+.invkpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:8px}
+.growbars{display:flex;gap:14px;align-items:flex-end;height:150px;padding:14px 6px 0;margin-top:6px}
+.growbars .gb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.growbars .gb .bar{width:70%;max-width:70px;background:linear-gradient(180deg,var(--clay-2),var(--clay));border-radius:7px 7px 0 0;min-height:4px}
+.growbars .gb .gv{font-family:'Fraunces',serif;font-weight:600;font-size:1rem}
+.growbars .gb .gl{font-size:.78rem;color:var(--ink-3)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.pill.buy{background:var(--clay-bg);color:var(--terra)}
+.pill.no{background:var(--bg-soft);color:var(--ink-3)}
+.pill.ok{background:var(--sage-bg);color:var(--sage)}
+.pill.over{background:var(--slate-bg);color:var(--slate)}
+.pill.out{background:var(--red-bg);color:var(--neg)}
+.pill.cook{background:var(--clay-bg);color:var(--terra)}
+.pill.refr{background:var(--slate-bg);color:var(--slate)}
+.dtable{width:100%;border-collapse:collapse;font-size:.86rem}
+.dtable th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);font-weight:700;padding:9px 10px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--card-pure)}
+.dtable th.r,.dtable td.r{text-align:right}
+.dtable td{padding:9px 10px;border-bottom:1px solid var(--line)}
+.dtable tbody tr:nth-child(even){background:var(--bg-soft)}
+.dtable tbody tr:hover{background:var(--clay-bg)}
+.dtable .num{font-variant-numeric:tabular-nums}
+.tblscroll{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card-pure)}
+.alert-row{display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:11px;background:var(--red-bg);border:1px solid var(--clay-soft);margin-bottom:9px}
+.alert-row .ico{font-size:1.2rem}
+.alert-row .txt{font-size:.88rem;color:var(--ink-2)}
+.alert-row .txt b{color:var(--ink)}
+
+/* Progreso por cliente */
+.cp-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.cp-card{background:var(--card-pure);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.cp-card h3{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;margin-bottom:4px}
+.cp-card .csub{font-size:.8rem;color:var(--ink-3);margin-bottom:14px}
+.cp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:6px}
+.cp-k{background:var(--bg-soft);border-radius:11px;padding:11px 13px}
+.cp-k .l{font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);font-weight:700}
+.cp-k .v{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:600;margin-top:3px}
+.cp-bars{display:flex;gap:9px;align-items:flex-end;height:170px;padding-top:10px}
+.cp-bars .cb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%}
+.cp-bars .cb .bwrap{width:100%;display:flex;align-items:flex-end;justify-content:center;height:100%}
+.cp-bars .cb .bar{width:66%;max-width:46px;background:var(--clay);border-radius:6px 6px 0 0;min-height:2px;position:relative;transition:height .3s}
+.cp-bars .cb.cur .bar{background:repeating-linear-gradient(45deg,var(--clay-2),var(--clay-2) 5px,var(--clay) 5px,var(--clay) 10px)}
+.cp-bars .cb .bv{font-size:.66rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cp-bars .cb .bl{font-size:.74rem;color:var(--ink-3);font-weight:600}
+.cp-bars .cb.zero .bar{background:var(--line-2)}
+.ap-item{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ap-item:last-child{border-bottom:none}
+.ap-item .ico{font-size:1.15rem;flex-shrink:0;line-height:1.3}
+.ap-item .apt{font-weight:700;font-size:.9rem;margin-bottom:2px}
+.ap-item .apc{font-size:.85rem;color:var(--ink-2)}
+.cp-tag{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:5px 12px;border-radius:999px}
+.cp-empty{background:var(--card);border:1px dashed var(--line-2);border-radius:var(--radius);padding:34px;text-align:center;color:var(--ink-3)}
+.mom{font-size:.8rem;font-weight:700}
+.mom.up{color:var(--pos)}.mom.down{color:var(--neg)}.mom.flat{color:var(--ink-3)}
+
+/* Secciones */
+.section{margin-bottom:30px}
+.section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:8px}
+.section-head h2{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600}
+.section-head h2::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--clay);margin-right:9px;vertical-align:middle}
+.section-head .sub{font-size:.84rem;color:var(--ink-3)}
+
+/* KPIs (4 columnas) */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.kpi{background:var(--card-pure);border:1px solid var(--line);border-radius:var(--radius);padding:17px 19px;box-shadow:var(--shadow);border-top:4px solid var(--a);position:relative;overflow:hidden}
+.kpi::after{content:'';position:absolute;right:-26px;top:-26px;width:78px;height:78px;border-radius:50%;background:var(--a);opacity:.10}
+.kpi.meta-card{background:linear-gradient(180deg,var(--bg-soft),#fff 60%);border-style:dashed}
+.kpi .lbl{font-size:.73rem;color:var(--a);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.kpi .val{font-size:1.7rem;font-weight:600;margin-top:6px;letter-spacing:-.02em;color:var(--ink);font-family:'Fraunces',serif}
+.kpi .sub{font-size:.79rem;color:var(--ink-2);margin-top:4px}
+
+/* Vista por mes */
+.md-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.selectbox{font-family:inherit;font-size:.92rem;font-weight:600;padding:9px 15px;border:1.5px solid var(--clay);border-radius:10px;background:#fff;color:var(--clay);outline:none;cursor:pointer}
+.mdetail{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.md-big{background:linear-gradient(135deg,#fff,var(--clay-bg));border:1px solid var(--line);border-top:4px solid var(--clay);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.md-big .mm{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600}
+.md-big .mv{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:600;line-height:1;margin-top:6px}
+.md-big .mc{font-size:.85rem;color:var(--ink-2);margin-top:8px}
+.md-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{font-size:.76rem;font-weight:600;padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.badge.green{background:var(--green-bg);color:var(--pos)}.badge.yellow{background:var(--yellow-bg);color:var(--warn)}.badge.red{background:var(--red-bg);color:var(--neg)}
+.badge.gold{background:var(--gold-bg);color:var(--gold)}.badge.gray{background:var(--bg-soft);color:var(--ink-2)}
+.mini-row{display:flex;align-items:center;gap:10px;margin:9px 0}
+.mini-row .nm{font-size:.82rem;width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.mini-bar{flex:1;height:9px;background:var(--bg-soft);border-radius:99px;overflow:hidden}
+.mini-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--clay),var(--clay-2));border-radius:99px}
+.mini-row .vv{font-size:.8rem;font-weight:600;width:82px;text-align:right}
+
+/* Forecast hero */
+.hero{background:linear-gradient(135deg,#22201C,#3A322A);color:#F4EFE6;border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero .eyebrow{color:var(--clay-soft)}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px;align-items:end;margin-top:6px}
+.hero-main .big{font-family:'Fraunces',serif;font-size:2.8rem;font-weight:600;line-height:1}
+.hero-main .cap{font-size:.84rem;color:#C9C0B2;margin-top:6px}
+.hero-cell .hl{font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;color:#B7AE9F;font-weight:700}
+.hero-cell .hv{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:600;margin-top:4px}
+.hv.pos{color:#8FD69B}.hv.neg{color:#F0A896}
+.hbar{height:11px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:20px;overflow:hidden}
+.hbar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--clay-2),var(--gold));transition:width .6s}
+.hbar-cap{display:flex;justify-content:space-between;font-size:.76rem;color:#C9C0B2;margin-top:8px}
+
+/* Goal / meta cards */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.gcard{background:var(--card-pure);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);border-top:4px solid var(--line-2)}
+.gcard.g-green{border-top-color:var(--pos);background:linear-gradient(180deg,var(--green-bg),#fff 55%)}
+.gcard.g-yellow{border-top-color:var(--warn);background:linear-gradient(180deg,var(--yellow-bg),#fff 55%)}
+.gcard.g-red{border-top-color:var(--neg);background:linear-gradient(180deg,var(--red-bg),#fff 55%)}
+.gcard .gc-top{display:flex;justify-content:space-between;align-items:center}
+.gcard .gc-mes{font-family:'Fraunces',serif;font-weight:600;font-size:1.08rem}
+.sema{width:11px;height:11px;border-radius:50%;display:inline-block}
+.sema.green{background:var(--pos)}.sema.yellow{background:var(--warn)}.sema.red{background:var(--neg)}
+.gcard .gc-val{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;margin-top:8px}
+.gcard .row{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-2);margin-top:5px}
+.gcard .row b{color:var(--ink);font-weight:600}
+.gbar{height:8px;border-radius:99px;background:var(--bg-soft);margin-top:9px;overflow:hidden}
+.gbar>i{display:block;height:100%;border-radius:99px}
+.gbar>i.green{background:var(--pos)}.gbar>i.yellow{background:var(--warn)}.gbar>i.red{background:var(--neg)}
+.stretch-tag{font-size:.7rem;font-weight:700;color:var(--gold);margin-top:7px;display:inline-flex;align-items:center;gap:5px}
+
+/* Paneles y stats */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--card-pure);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+.panel h3{font-family:'Fraunces',serif;font-size:1.08rem;font-weight:600;margin-bottom:12px}
+.panel h3::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--clay);margin-right:8px;vertical-align:middle}
+.stat-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.stat-row:last-child{border-bottom:none}
+.stat-row .k{color:var(--ink-2)}
+.stat-row .v{font-weight:600}
+
+/* Charts */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-card{background:var(--card-pure);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow)}
+.chart-card.full{grid-column:1/-1}
+.chart-card h3{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;margin-bottom:14px}
+.chart-box{position:relative;height:300px}
+.chart-box.tall{height:440px}
+
+/* Mapa de calor */
+.heat{border-collapse:separate;border-spacing:3px;font-size:.8rem}
+.heat th{font-weight:600;color:var(--ink-2);padding:6px 8px;font-size:.78rem;text-align:center}
+.heat th.cli{text-align:left}
+.heat td.cli{text-align:left;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2);font-size:.82rem;padding-right:10px}
+.heat td.cell{min-width:70px;height:38px;text-align:center;border-radius:7px;font-variant-numeric:tabular-nums;font-weight:600;font-size:.76rem}
+.heat td.tot{font-weight:700;color:var(--ink)}
+.heat-legend{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.8rem;color:var(--ink-3);flex-wrap:wrap}
+.heat-legend .scale{display:flex;border-radius:4px;overflow:hidden}
+.heat-legend .scale i{width:28px;height:13px;display:block}
+
+/* Insights */
+.ins-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.ins{background:var(--card-pure);border:1px solid var(--line);border-left:4px solid var(--a);border-radius:12px;padding:15px 17px;box-shadow:var(--shadow)}
+.ins .it{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--a);margin-bottom:5px}
+.ins .ic{font-size:.92rem;color:var(--ink-2);line-height:1.45}
+.ins .ic b{color:var(--ink)}
+
+/* Tabla */
+.table-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.search{font-family:inherit;font-size:.92rem;padding:10px 15px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;color:var(--ink);outline:none;min-width:260px}
+.search:focus{border-color:var(--clay)}
+.tcount{font-size:.84rem;color:var(--ink-3)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+thead th{text-align:left;padding:11px 12px;background:var(--bg-soft);color:var(--ink);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap;border-bottom:2px solid var(--line-2);font-size:.81rem;text-transform:uppercase;letter-spacing:.03em}
+thead th:first-child{border-radius:8px 0 0 0}thead th:last-child{border-radius:0 8px 0 0}
+thead th:hover{background:#DED8C7}
+thead th .arrow{color:var(--clay);font-size:.72rem;margin-left:4px}
+th.r,td.r{text-align:right}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(even){background:#FBF9F3}
+tbody tr:hover{background:var(--clay-bg)}
+td.amount{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.empty{padding:34px;text-align:center;color:var(--ink-3);font-style:italic}
+.footer{margin-top:40px;text-align:center;color:var(--ink-3);font-size:.8rem}
+
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:14px}
+  .two-col,.chart-grid,.mdetail{grid-template-columns:1fr}
+  .topbar h1{font-size:1.8rem}
+}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}body{padding:16px 14px 50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Encabezado ===== -->
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Panel Comercial · Ejercicio 2026</div>
+      <h1>DRAGO <span class="accent">AMERICA</span></h1>
+      <p>Indicadores dinámicos de ventas, cumplimiento de metas y proyecciones de cierre. Selecciona los meses para recalcular el panel general, o usa la «Vista por mes» para revisar un mes sin alterar lo demás.</p>
+    </div>
+    <div class="meta">
+      <span class="chip chip-clay"><span class="dot" style="background:#fff"></span> Datos ene – jul 2026</span>
+      <span class="chip chip-plain">Corte: 21 jul 2026</span>
+      <span class="chip chip-plain" style="color:var(--slate)">● Julio en curso (21/31 días)</span>
+      <span class="chip chip-plain">Ejecutivo: Rodolfo Quirino</span>
+    </div>
+  </div>
+
+  <!-- ===== Navegación por pestañas ===== -->
+  <div class="tabnav">
+    <button class="tabbtn on" id="tabbtn-ventas" onclick="switchTab('ventas')">📊 Ventas <span class="tabtag">Ene–Jul</span></button>
+    <button class="tabbtn" id="tabbtn-inventario" onclick="switchTab('inventario')">📦 Inventario FT <span class="tabtag">Food Truck</span></button>
+  </div>
+
+  <!-- ================= PESTAÑA: VENTAS ================= -->
+  <div class="tabpane active" id="tab-ventas">
+
+  <!-- ===== Filtro de meses (panel general) ===== -->
+  <div class="filters">
+    <div class="fhead">
+      <div class="t">Panel general · selecciona meses <span class="ylink" onclick="selAll(true)">Todos</span><span class="ylink" onclick="selAll(false)">Ninguno</span></div>
+      <div class="tcount" id="scopeLbl"></div>
+    </div>
+    <div class="mrow" id="monthBtns"></div>
+  </div>
+  <div class="hint">Meta base <b>$170,000</b>/mes &nbsp;·&nbsp; Meta ambiciosa <b>$250,000</b>/mes &nbsp;·&nbsp; Meta anual <b>$2,040,000</b></div>
+
+  <!-- ===== KPIs ===== -->
+  <div class="section">
+    <div class="section-head"><h2>Indicadores clave</h2><span class="sub" id="kpiScope"></span></div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+
+  <!-- ===== Vista por mes (independiente) ===== -->
+  <div class="section">
+    <div class="section-head"><h2>Vista por mes</h2><span class="sub">Revisa un mes específico sin cambiar el panel general</span></div>
+    <div class="md-head">
+      <span style="font-weight:600;color:var(--ink-2)">Mostrar mes:</span>
+      <select class="selectbox" id="detailMonth"></select>
+    </div>
+    <div class="mdetail">
+      <div id="mdBig"></div>
+      <div class="panel"><h3>Top clientes del mes</h3><div id="mdTop"></div></div>
+    </div>
+  </div>
+
+  <!-- ===== Pronóstico de cierre ===== -->
+  <div class="section">
+    <div class="section-head"><h2>Pronóstico de Cierre Anual 2026</h2><span class="sub">Plan de venta para alcanzar la meta anual</span></div>
+    <div class="hero" id="hero"></div>
+  </div>
+
+  <!-- ===== Cumplimiento de metas ===== -->
+  <div class="section">
+    <div class="section-head"><h2>Cumplimiento de Metas</h2><span class="sub" id="metaScope"></span></div>
+    <div class="two-col" style="margin-bottom:16px">
+      <div class="panel" id="annualPanel"></div>
+      <div class="panel" id="statusPanel"></div>
+    </div>
+    <div class="grid-cards" id="metaCards"></div>
+  </div>
+
+  <!-- ===== Proyecciones automáticas ===== -->
+  <div class="section">
+    <div class="section-head"><h2>Plan de meses siguientes</h2><span class="sub">Julio proyectado a mes completo + plan ago – dic hacia la meta anual</span></div>
+    <div class="two-col" style="margin-bottom:16px">
+      <div class="panel" id="projPanel"></div>
+      <div class="panel" id="projPanel2"></div>
+    </div>
+    <div class="chart-card full">
+      <h3>Real vs Proyección mensual contra metas · julio en curso</h3>
+      <div class="chart-box tall"><canvas id="chMeta"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ===== Gráficos ===== -->
+  <div class="section">
+    <div class="section-head"><h2>Análisis de ventas</h2><span class="sub">Tendencia, participación y ranking de clientes</span></div>
+    <div class="chart-grid">
+      <div class="chart-card"><h3>Ventas por mes</h3><div class="chart-box"><canvas id="chTrend"></canvas></div></div>
+      <div class="chart-card"><h3>Participación por cliente</h3><div class="chart-box"><canvas id="chPart"></canvas></div></div>
+      <div class="chart-card full"><h3>Top 10 clientes</h3><div class="chart-box tall"><canvas id="chTop"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- ===== Mapa de calor ===== -->
+  <div class="section">
+    <div class="section-head"><h2>Mapa de calor · clientes por mes</h2><span class="sub">Intensidad de compra de cada cliente (de mayor a menor) en los meses seleccionados</span></div>
+    <div class="panel" style="padding:16px 18px">
+      <div style="overflow-x:auto" id="heatWrap"></div>
+      <div class="heat-legend" id="heatLegend"></div>
+    </div>
+  </div>
+
+  <!-- ===== Progreso por cliente ===== -->
+  <div class="section">
+    <div class="section-head"><h2>Progreso por cliente</h2><span class="sub">Evolución mes a mes, comparativa y plan de acción automático</span></div>
+    <div class="md-head">
+      <label style="font-weight:600;color:var(--ink-2)">Selecciona un cliente:</label>
+      <select class="selectbox" id="cliProgSel"></select>
+      <span class="sub" id="cliProgHint" style="color:var(--ink-3)"></span>
+    </div>
+    <div id="cliProgBody"></div>
+  </div>
+
+  <!-- ===== Insights ===== -->
+  <div class="section">
+    <div class="section-head"><h2>Insights automáticos</h2><span class="sub">Conclusiones generadas a partir de los meses seleccionados</span></div>
+    <div class="ins-list" id="insights"></div>
+  </div>
+
+  <!-- ===== Tabla ===== -->
+  <div class="section">
+    <div class="section-head"><h2>Detalle de transacciones</h2><span class="sub" id="tblScope"></span></div>
+    <div class="table-tools">
+      <input type="text" class="search" id="search" placeholder="🔎  Buscar cliente o factura…" autocomplete="off">
+      <span class="tcount" id="rowCount"></span>
+    </div>
+    <div style="overflow-x:auto">
+      <table id="tbl">
+        <thead><tr>
+          <th data-key="date">Fecha <span class="arrow" data-arrow="date"></span></th>
+          <th data-key="customer">Cliente <span class="arrow" data-arrow="customer"></span></th>
+          <th data-key="amount" class="r">Monto <span class="arrow" data-arrow="amount"></span></th>
+          <th data-key="invoice">Factura <span class="arrow" data-arrow="invoice"></span></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div id="emptyMsg" class="empty" style="display:none">No hay transacciones para los meses seleccionados.</div>
+  </div>
+
+  </div><!-- /tab-ventas -->
+
+  <!-- ================= PESTAÑA: INVENTARIO FT ================= -->
+  <div class="tabpane" id="tab-inventario">
+
+    <div class="section" style="margin-top:4px">
+      <div class="section-head"><h2>Segmento Food Truck · Resumen</h2><span class="sub">Análisis de unidades, clientes y crecimiento del segmento FT</span></div>
+      <div class="invkpis" id="invKpis"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Crecimiento del segmento</h2><span class="sub">Unidades vendidas por año · 2026 solo cubre ene–jun</span></div>
+      <div class="panel">
+        <div class="growbars" id="growBars"></div>
+        <div class="hint" style="margin:12px 0 0">2026 alcanzó <b>1,336 unidades en apenas 6 meses</b> — ya supera todo 2025 (994). El forecast Drago proyecta <b>1,038 unidades</b> adicionales para jul–dic.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Alertas de inventario</h2><span class="sub">Lo que requiere acción inmediata</span></div>
+      <div id="invAlerts"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Forecast Drago · Compras Jul–Dic</h2><span class="sub">Qué reponer para cubrir la demanda proyectada del semestre</span></div>
+      <div class="panel">
+        <div class="table-tools">
+          <input type="text" class="search" id="fcSearch" placeholder="🔎  Buscar por código o modelo…" autocomplete="off">
+          <select class="selectbox" id="fcFilter">
+            <option value="all">Todos</option>
+            <option value="buy">Solo «Comprar»</option>
+            <option value="cook">Cocción</option>
+            <option value="refr">Refrigeración</option>
+          </select>
+          <span class="tcount" id="fcCount"></span>
+        </div>
+        <div class="tblscroll">
+          <table class="dtable" id="fcTable"></table>
+        </div>
+        <div class="hint" style="margin:12px 0 0">Método Drago: <b>forecast = promedio mensual real 2026 ajustado por crecimiento</b>. «Faltante 6m» = demanda Jul–Dic − inventario actual. Total a comprar: <b>516 unidades</b>.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Top 10 clientes del segmento FT</h2><span class="sub">Por unidades compradas en 2026 (ene–jun)</span></div>
+      <div class="chart-card full"><div class="chart-box tall"><canvas id="chFtCli"></canvas></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Clientes en aceleración</h2><span class="sub">Mayor crecimiento 2025 → run-rate 2026</span></div>
+      <div class="panel">
+        <div class="tblscroll">
+          <table class="dtable" id="acelTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Top productos del segmento</h2><span class="sub">Equipos más vendidos a clientes Food Truck (unidades 2026)</span></div>
+      <div class="panel">
+        <div class="table-tools">
+          <input type="text" class="search" id="prodSearch" placeholder="🔎  Buscar por código o descripción…" autocomplete="off">
+          <span class="tcount" id="prodCount"></span>
+        </div>
+        <div class="tblscroll">
+          <table class="dtable" id="prodTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Detalle de clientes FT</h2><span class="sub" id="cliFtScope"></span></div>
+      <div class="table-tools">
+        <input type="text" class="search" id="cliSearch" placeholder="🔎  Buscar cliente o ubicación…" autocomplete="off">
+        <span class="tcount" id="cliCount"></span>
+      </div>
+      <div class="tblscroll">
+        <table class="dtable" id="cliTable"></table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Estado del inventario</h2><span class="sub" id="invScope"></span></div>
+      <div class="table-tools">
+        <input type="text" class="search" id="stkSearch" placeholder="🔎  Buscar producto o código…" autocomplete="off">
+        <select class="selectbox" id="stkFilter">
+          <option value="all">Todos los niveles</option>
+          <option value="Agotado">Agotado con demanda</option>
+          <option value="Reponer">Reponer pronto</option>
+          <option value="OK">Stock OK</option>
+          <option value="Sobre">Sobre-inventario</option>
+          <option value="Sin">Sin demanda 2026</option>
+        </select>
+      </div>
+      <div class="tblscroll">
+        <table class="dtable" id="stkTable"></table>
+      </div>
+    </div>
+
+  </div><!-- /tab-inventario -->
+
+  <div class="footer">DRAGO AMERICA · Ventas «lista definitiva drago.xlsx» · Inventario «FT-Live Inventory.xlsx» · Moneda: USD · Meta base $170,000/mes · Meta ambiciosa $250,000/mes · Meta anual $2,040,000</div>
+</div>
+
+<script>
+/* ==========================================================================
+   DATOS REALES — 283 transacciones (ene–jun 2026) extraídas del Excel.
+   Cada objeto: {date:'YYYY-MM-DD', customer, amount, invoice}
+   ========================================================================== */
+const salesData = [{"date": "2026-01-01", "customer": "Lonestar Food Truck", "amount": 6192.55, "invoice": "Lonestar 010226-1"}, {"date": "2026-01-01", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 2338.64, "invoice": "UFT0212-2"}, {"date": "2026-01-01", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 1254.97, "invoice": "UFT0214-2"}, {"date": "2026-01-01", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 3756.95, "invoice": "UFT0216-2"}, {"date": "2026-01-01", "customer": "JR's Food Trailers Sales & Repairs, Inc.", "amount": 18187.55, "invoice": "JR 010226-1"}, {"date": "2026-01-01", "customer": "JR's Food Trailers Sales & Repairs, Inc.", "amount": 13126.47, "invoice": "JRS 121125-2"}, {"date": "2026-01-01", "customer": "Think Big Trailers", "amount": 4262.11, "invoice": "Thinkbig 010526-1"}, {"date": "2026-01-01", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 1095.08, "invoice": "RT 010926-1"}, {"date": "2026-01-15", "customer": "Think Big Trailers", "amount": 3906.2, "invoice": "Thinkbig 011026-1"}, {"date": "2026-01-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 3388.37, "invoice": "UFT0206-2"}, {"date": "2026-01-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 4343.76, "invoice": "UFT0215-2"}, {"date": "2026-01-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 8005.89, "invoice": "UFT0219-3"}, {"date": "2026-01-15", "customer": "Texas Built Food Trailers Inc.", "amount": 6871.58, "invoice": "Jill 011426-1"}, {"date": "2026-01-15", "customer": "Mobile Kitchen Innovations LLC", "amount": 407.53, "invoice": "Quote Arath-1"}, {"date": "2026-01-15", "customer": "Think Big Trailers", "amount": 3697.03, "invoice": "Rafael Andrade-1"}, {"date": "2026-01-15", "customer": "Think Big Trailers", "amount": 1523.92, "invoice": "Sana Agdashi-1"}, {"date": "2026-01-15", "customer": "Bigticket Sales", "amount": 5558.01, "invoice": "Amare Foodtrailer 012026-1"}, {"date": "2026-01-15", "customer": "Food Trailer Pros, LLC", "amount": 4829.97, "invoice": "FTP 012126-2"}, {"date": "2026-01-15", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 1230.84, "invoice": "TB O 8X16-1"}, {"date": "2026-01-15", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 8732.97, "invoice": "TB O S 8x24-1"}, {"date": "2026-01-15", "customer": "Titan Food Trailers, LLC", "amount": 517.64, "invoice": "002-011426-1"}, {"date": "2026-01-15", "customer": "Titan Food Trailers, LLC", "amount": 515.64, "invoice": "005-012126-1"}, {"date": "2026-01-15", "customer": "Titan Food Trailers, LLC", "amount": 2243.35, "invoice": "007-012926-1"}, {"date": "2026-02-02", "customer": "JR's Food Trailers Sales & Repairs, Inc.", "amount": 8420.32, "invoice": "JR 011626-1"}, {"date": "2026-02-02", "customer": "Mobile Kitchen Innovations LLC", "amount": 8081.87, "invoice": "MKI 012826-1"}, {"date": "2026-02-02", "customer": "ATX Food Truck Builder, LLC", "amount": 1263.56, "invoice": "1566-2"}, {"date": "2026-02-02", "customer": "Artisan Metals", "amount": 1027.03, "invoice": "Artisian 020326-2"}, {"date": "2026-02-02", "customer": "Food Trailer Pros, LLC", "amount": 3835.66, "invoice": "FTP 020526-4"}, {"date": "2026-02-02", "customer": "Titan Food Trailers, LLC", "amount": 5859.48, "invoice": "009-020326-1"}, {"date": "2026-02-02", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 3727.81, "invoice": "RT 020326-1"}, {"date": "2026-02-02", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 3995.8, "invoice": "Traila Blanca 8x20-1"}, {"date": "2026-02-02", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 178.09, "invoice": "Remaining payment 226 & 220-2"}, {"date": "2026-02-02", "customer": "Texas Built Food Trailers Inc.", "amount": 11470.32, "invoice": "TTB 020626-1"}, {"date": "2026-02-02", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 2585.36, "invoice": "UFT0220-2"}, {"date": "2026-02-02", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 3172.77, "invoice": "UFT0226-2"}, {"date": "2026-02-15", "customer": "Lonestar Food Truck", "amount": 4293.4, "invoice": "Lonestar 021726-1"}, {"date": "2026-02-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 6626.64, "invoice": "RT 021726-1"}, {"date": "2026-02-15", "customer": "Think Big Trailers", "amount": 4147.18, "invoice": "Thinkbig 021826-1"}, {"date": "2026-02-15", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 1562.39, "invoice": "Traila 8x20 bbq Negra-1"}, {"date": "2026-02-15", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 2319.66, "invoice": "Traila 8x20 bbq Porch-1"}, {"date": "2026-02-15", "customer": "Think Big Trailers", "amount": 4963.33, "invoice": "TB 022326-1"}, {"date": "2026-02-15", "customer": "Remux Food Trailers, LLC", "amount": 8051.75, "invoice": "Remux 021726-1"}, {"date": "2026-03-03", "customer": "Artisan Metals", "amount": 1581.71, "invoice": "Artisan 030326-1"}, {"date": "2026-03-03", "customer": "Food Trailer Pros, LLC", "amount": 3702.88, "invoice": "FT PROS 030226-2"}, {"date": "2026-03-03", "customer": "JR's Food Trailers Sales & Repairs, Inc.", "amount": 36332.86, "invoice": "JR 030226-1"}, {"date": "2026-03-03", "customer": "Think Big Trailers", "amount": 5860.09, "invoice": "Thinkbig 022726-1"}, {"date": "2026-03-03", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 959.51, "invoice": "UFT0224-2"}, {"date": "2026-03-03", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 2681.02, "invoice": "UFT0225-2"}, {"date": "2026-03-03", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 3497.56, "invoice": "UFT2601231-2"}, {"date": "2026-03-03", "customer": "Fud Trailers Martinez SA de CV", "amount": 1309.79, "invoice": "TFT Atlanta-1"}, {"date": "2026-03-03", "customer": "ATX Food Truck Builder, LLC", "amount": 782.85, "invoice": "PO-1568-1"}, {"date": "2026-03-03", "customer": "Bigticket Sales", "amount": 2272.01, "invoice": "BT 030926-1"}, {"date": "2026-03-03", "customer": "Bigticket Sales", "amount": 1629.25, "invoice": "BT 030926-2-1"}, {"date": "2026-03-03", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3677.54, "invoice": "MVA DA 031226-1"}, {"date": "2026-03-03", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 975.0, "invoice": "MVA SA 031226-1"}, {"date": "2026-03-15", "customer": "Bigticket Sales", "amount": 454.79, "invoice": "BT 031226-1"}, {"date": "2026-03-03", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2983.82, "invoice": "Q1-1"}, {"date": "2026-03-03", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2432.29, "invoice": "Q2-1"}, {"date": "2026-03-03", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1760.58, "invoice": "Q3-1"}, {"date": "2026-03-03", "customer": "Titan Food Trailers, LLC", "amount": 2882.4, "invoice": "019-031026-1"}, {"date": "2026-03-15", "customer": "Remux Food Trailers, LLC", "amount": 3821.16, "invoice": "Remux 031226-1"}, {"date": "2026-03-15", "customer": "Texas Built Food Trailers Inc.", "amount": 4253.83, "invoice": "031626-1"}, {"date": "2026-03-15", "customer": "Lonestar Food Truck", "amount": 1290.39, "invoice": "LS 031226-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2661.52, "invoice": "MVA DA 031326-1"}, {"date": "2026-03-15", "customer": "Sanchez Foodtrailers LLC", "amount": 6651.38, "invoice": "20260316-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 559.19, "invoice": "MVA DA 031826-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3126.44, "invoice": "MVA DA 031926-1-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 949.56, "invoice": "MVA DA 031926-2-1"}, {"date": "2026-03-15", "customer": "Titan Food Trailers, LLC", "amount": 3135.48, "invoice": "022-031826-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 7573.41, "invoice": "MVA DA 032326-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1820.64, "invoice": "MVA DA 032326-2-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 3497.38, "invoice": "UFT216A-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 3462.75, "invoice": "UFT230-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 6040.0, "invoice": "UFT2601228-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 12413.36, "invoice": "UFT2602235-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 1443.13, "invoice": "UFT2603237-1"}, {"date": "2026-03-15", "customer": "Birrieria el Conejo", "amount": 2819.39, "invoice": "BC 031126-1"}, {"date": "2026-03-15", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 7079.45, "invoice": "TB 032426-1"}, {"date": "2026-03-15", "customer": "ATX Food Truck Builder, LLC", "amount": 793.15, "invoice": "1559-BABA-1"}, {"date": "2026-03-15", "customer": "Think Big Trailers", "amount": 4027.91, "invoice": "DAVE JOHNSON-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 10582.24, "invoice": "MVA DA 032526-1"}, {"date": "2026-03-15", "customer": "Food Trailer Pros, LLC", "amount": 4933.57, "invoice": "FT PROS 032526-1"}, {"date": "2026-03-15", "customer": "Food Trailer Pros, LLC", "amount": 1826.17, "invoice": "FT PROS 032826-1"}, {"date": "2026-03-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2878.5, "invoice": "MVA DA 032726-1"}, {"date": "2026-03-15", "customer": "Lunch Box Food Trailers", "amount": 1823.08, "invoice": "LB 031926-1"}, {"date": "2026-03-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 2857.7, "invoice": "P1 LIQUID GOLD-1"}, {"date": "2026-03-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 3395.28, "invoice": "P2 3 HERMANAS-1"}, {"date": "2026-03-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 1693.6, "invoice": "P3 AHMED-1"}, {"date": "2026-04-04", "customer": "Bigticket Sales", "amount": 6388.16, "invoice": "BT 04012026-1"}, {"date": "2026-04-04", "customer": "Mobile Kitchen Innovations LLC", "amount": 5237.68, "invoice": "Inv-0086-1"}, {"date": "2026-04-04", "customer": "Texas Built Food Trailers Inc.", "amount": 12984.29, "invoice": "Jill 033026-2"}, {"date": "2026-04-04", "customer": "Think Big Trailers", "amount": 5926.84, "invoice": "JOSE MENDEZ-1"}, {"date": "2026-04-04", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2060.36, "invoice": "T87-1"}, {"date": "2026-04-04", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3524.01, "invoice": "T110-1"}, {"date": "2026-04-04", "customer": "MVA Restaurant Equipment - Dallas", "amount": 5156.53, "invoice": "T117-1"}, {"date": "2026-04-04", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2672.1, "invoice": "MVA DA 040326-1"}, {"date": "2026-04-04", "customer": "Titan Food Trailers, LLC", "amount": 6026.82, "invoice": "028-040226-1"}, {"date": "2026-04-04", "customer": "Food Trailer Pros, LLC", "amount": 3737.45, "invoice": "FT PROS 040426-1-1"}, {"date": "2026-04-04", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 5602.21, "invoice": "Cruchn Crab-1"}, {"date": "2026-04-04", "customer": "Custom Food Trailers LLC", "amount": 5525.42, "invoice": "CT 040226-1"}, {"date": "2026-04-04", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 1766.36, "invoice": "Extras-1"}, {"date": "2026-04-04", "customer": "Remux Food Trailers, LLC", "amount": 3756.62, "invoice": "Remux 040926-1"}, {"date": "2026-04-04", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1005.78, "invoice": "T118-1"}, {"date": "2026-04-04", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1944.02, "invoice": "T140-1"}, {"date": "2026-04-15", "customer": "Artisan Metals", "amount": 3018.05, "invoice": "379-1"}, {"date": "2026-04-15", "customer": "Artisan Metals", "amount": 681.63, "invoice": "380-1"}, {"date": "2026-04-15", "customer": "Bigticket Sales", "amount": 4261.78, "invoice": "BT 041326-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3036.13, "invoice": "T141-1"}, {"date": "2026-04-15", "customer": "Think Big Trailers", "amount": 4066.61, "invoice": "TB 040226-1"}, {"date": "2026-04-15", "customer": "Food Trailer Pros, LLC", "amount": 3776.15, "invoice": "FT PROS 041326-1"}, {"date": "2026-04-15", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 3881.06, "invoice": "TBUILDER 041326-2"}, {"date": "2026-04-04", "customer": "Titan Food Trailers, LLC", "amount": 3436.91, "invoice": "PO 030-1"}, {"date": "2026-04-04", "customer": "Titan Food Trailers, LLC", "amount": 559.19, "invoice": "031-040926-1"}, {"date": "2026-04-15", "customer": "Titan Food Trailers, LLC", "amount": 4041.61, "invoice": "032-041326-1"}, {"date": "2026-04-15", "customer": "Bigticket Sales", "amount": 584.55, "invoice": "BT 041526-1"}, {"date": "2026-04-15", "customer": "JR's Food Trailers Sales & Repairs, Inc.", "amount": 8447.86, "invoice": "JR 041326-1"}, {"date": "2026-04-15", "customer": "JR's Food Trailers Sales & Repairs, Inc.", "amount": 2532.0, "invoice": "JR 041326-2-1"}, {"date": "2026-04-15", "customer": "Think Big Trailers", "amount": 6064.51, "invoice": "LUIS CARLOS-1"}, {"date": "2026-04-15", "customer": "Think Big Trailers", "amount": 3865.7, "invoice": "SHEITA-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2443.16, "invoice": "T100-1"}, {"date": "2026-04-15", "customer": "Bigticket Sales", "amount": 4665.3, "invoice": "BTK 041726-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1392.34, "invoice": "MVA DA 042026-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3148.72, "invoice": "T142-2"}, {"date": "2026-04-15", "customer": "Titan Food Trailers, LLC", "amount": 3116.01, "invoice": "036-041626-1"}, {"date": "2026-04-15", "customer": "Texas Built Food Trailers Inc.", "amount": 9001.96, "invoice": "JILL 041626-1"}, {"date": "2026-04-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 2127.43, "invoice": "Project Lee-1"}, {"date": "2026-04-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 3641.84, "invoice": "Rancho Project-1"}, {"date": "2026-04-15", "customer": "Think Big Trailers", "amount": 5670.81, "invoice": "Resit-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 2472.29, "invoice": "UFT0224A-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 1694.63, "invoice": "UFT2602233-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 4267.51, "invoice": "UFT2603243-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 1311.59, "invoice": "UFT26022352-1"}, {"date": "2026-04-15", "customer": "Premier Food Trailers LLC", "amount": 3887.92, "invoice": "New Customer 042226-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 844.41, "invoice": "T100-2-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 941.99, "invoice": "T143-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1627.29, "invoice": "T144-1"}, {"date": "2026-04-15", "customer": "Bigticket Sales", "amount": 4227.17, "invoice": "BigTcket 042726-1"}, {"date": "2026-04-15", "customer": "JR's Food Trailers Sales & Repairs, Inc.", "amount": 36409.62, "invoice": "JR Inventory-1"}, {"date": "2026-04-15", "customer": "Food Trailer Pros, LLC", "amount": 4763.9, "invoice": "FT PROS 042826-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 4934.36, "invoice": "MVA DA T117-1"}, {"date": "2026-04-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1159.65, "invoice": "MVA DA T117-B-1"}, {"date": "2026-04-15", "customer": "Remux Food Trailers, LLC", "amount": 4623.02, "invoice": "Remux 043026-1"}, {"date": "2026-04-15", "customer": "Think Big Trailers", "amount": 2606.53, "invoice": "TBig 042926-1"}, {"date": "2026-04-15", "customer": "Titan Food Trailers, LLC", "amount": 2801.16, "invoice": "037-042026-1"}, {"date": "2026-04-15", "customer": "Titan Food Trailers, LLC", "amount": 8867.75, "invoice": "038-042326-1"}, {"date": "2026-05-05", "customer": "ATX Food Truck Builder, LLC", "amount": 1396.46, "invoice": "1572-BLASIA-1"}, {"date": "2026-05-05", "customer": "Custom Food Trailers LLC", "amount": 2185.21, "invoice": "CT 050426-1"}, {"date": "2026-05-05", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3231.28, "invoice": "T147-1"}, {"date": "2026-05-05", "customer": "Texas Built Food Trailers Inc.", "amount": 6562.05, "invoice": "TBFT 050426-1"}, {"date": "2026-05-05", "customer": "Remux Food Trailers, LLC", "amount": 5747.91, "invoice": "REMUX 050526-1"}, {"date": "2026-05-05", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 3718.99, "invoice": "TB 050726-1"}, {"date": "2026-05-05", "customer": "Think Big Trailers", "amount": 2413.15, "invoice": "Aliye 16-1"}, {"date": "2026-05-05", "customer": "Think Big Trailers", "amount": 3778.17, "invoice": "Aliye 20-1"}, {"date": "2026-05-05", "customer": "Bigticket Sales", "amount": 6573.49, "invoice": "BT 050726-1"}, {"date": "2026-05-05", "customer": "Think Big Trailers", "amount": 1970.34, "invoice": "Sergio-1"}, {"date": "2026-05-05", "customer": "Texas Built Food Trailers Inc.", "amount": 4933.94, "invoice": "Jill 050826-1"}, {"date": "2026-05-05", "customer": "MVA Restaurant Equipment - Dallas", "amount": 236.44, "invoice": "MVA DA 051126-1"}, {"date": "2026-05-05", "customer": "Remux Food Trailers, LLC", "amount": 3634.48, "invoice": "Remux 051126-1"}, {"date": "2026-05-05", "customer": "MVA Restaurant Equipment - Dallas", "amount": 795.62, "invoice": "T149-1"}, {"date": "2026-05-05", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2578.27, "invoice": "T150-1"}, {"date": "2026-05-05", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1966.54, "invoice": "T151-1"}, {"date": "2026-05-05", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 4086.48, "invoice": "Proyecto Catracha-1"}, {"date": "2026-05-05", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 2724.31, "invoice": "Proyecto Girasol-1"}, {"date": "2026-05-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 388.16, "invoice": "RT 051426-1"}, {"date": "2026-05-15", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 1689.79, "invoice": "TB 051326-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 5327.62, "invoice": "UFT2604246-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 6054.99, "invoice": "UFT2604248-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3463.96, "invoice": "T152-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 576.48, "invoice": "Quote 051826-1"}, {"date": "2026-05-15", "customer": "Think Big Trailers", "amount": 4415.99, "invoice": "Raul Sanchez-1"}, {"date": "2026-05-15", "customer": "Think Big Trailers", "amount": 2896.61, "invoice": "Salinas-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2105.98, "invoice": "T145-1"}, {"date": "2026-05-15", "customer": "Remux Food Trailers, LLC", "amount": 4592.5, "invoice": "Remux 051926-1"}, {"date": "2026-05-15", "customer": "Think Big Trailers", "amount": 6801.63, "invoice": "Carrasco-1"}, {"date": "2026-05-15", "customer": "Think Big Trailers", "amount": 4504.49, "invoice": "Crista-1"}, {"date": "2026-05-15", "customer": "Texas Built Food Trailers Inc.", "amount": 3680.16, "invoice": "Jill 051926-1"}, {"date": "2026-05-15", "customer": "Texas Built Food Trailers Inc.", "amount": 2264.02, "invoice": "Jill 051926-2-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2410.41, "invoice": "T148-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1051.85, "invoice": "T152-B-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3114.94, "invoice": "T153-1"}, {"date": "2026-05-15", "customer": "Think Big Trailers", "amount": 3853.15, "invoice": "Trejo-1"}, {"date": "2026-05-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 2752.61, "invoice": "Proyecto Kathy-1"}, {"date": "2026-05-15", "customer": "Remux Food Trailers, LLC", "amount": 4462.44, "invoice": "Remux 052226-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3114.94, "invoice": "T114-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3253.8, "invoice": "T154-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3178.74, "invoice": "T155-1"}, {"date": "2026-05-15", "customer": "ATX Food Truck Builder, LLC", "amount": 3776.73, "invoice": "1577-HANA-1"}, {"date": "2026-05-15", "customer": "Alvarez Legacy Ventures INC", "amount": 3481.04, "invoice": "Aylen Martinez-1"}, {"date": "2026-05-15", "customer": "Texas Built Food Trailers Inc.", "amount": 4798.64, "invoice": "Jill 052626-1"}, {"date": "2026-05-15", "customer": "Alvarez Legacy Ventures INC", "amount": 4331.99, "invoice": "Maria Cardona 16x8 Kentucky-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3794.22, "invoice": "T156-1"}, {"date": "2026-05-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1260.99, "invoice": "T157-1"}, {"date": "2026-05-15", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 3690.48, "invoice": "TB 052626-1"}, {"date": "2026-05-15", "customer": "Premier Food Trailers LLC", "amount": 8037.28, "invoice": "Premier 052726-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 4602.09, "invoice": "TN1108-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 1092.61, "invoice": "TN3131H-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 1733.31, "invoice": "TN4258C-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 2245.57, "invoice": "TN4330C-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 2234.26, "invoice": "TN4457D-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 1092.61, "invoice": "TN4519B-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 1088.55, "invoice": "TN11121-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 2344.52, "invoice": "TN61109-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 4718.24, "invoice": "TN61112-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 3770.25, "invoice": "TN61113-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 3193.77, "invoice": "TN61114-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 5441.27, "invoice": "TN61123-1"}, {"date": "2026-05-05", "customer": "Titan Food Trailers, LLC", "amount": 1141.36, "invoice": "Titan 050726-1"}, {"date": "2026-05-15", "customer": "JKS -7325 W. Sam Houston Pkwy.", "amount": 1216.38, "invoice": "DRA-0513MP2026-1"}, {"date": "2026-05-15", "customer": "Titan Food Trailers, LLC", "amount": 1428.17, "invoice": "TN4378B-1"}, {"date": "2026-05-15", "customer": "Titan Food Trailers, LLC", "amount": 1863.75, "invoice": "TN61116-1"}, {"date": "2026-05-15", "customer": "Titan Food Trailers, LLC", "amount": 1118.37, "invoice": "059-052026-1"}, {"date": "2026-05-15", "customer": "Titan Food Trailers, LLC", "amount": 465.37, "invoice": "060-052026-1"}, {"date": "2026-06-06", "customer": "Food Trailer Pros, LLC", "amount": 3636.86, "invoice": "Pros 060226-1"}, {"date": "2026-06-06", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1084.38, "invoice": "T148-2-1"}, {"date": "2026-06-06", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3554.03, "invoice": "T159-1"}, {"date": "2026-06-06", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 2603.84, "invoice": "Proyecto Juju Momo-1"}, {"date": "2026-06-06", "customer": "Custom Food Trailers LLC", "amount": 4275.84, "invoice": "CT 060226-1"}, {"date": "2026-06-06", "customer": "Think Big Trailers", "amount": 5391.0, "invoice": "Eric Bravo-1"}, {"date": "2026-06-06", "customer": "Think Big Trailers", "amount": 2294.75, "invoice": "Kim-1"}, {"date": "2026-06-06", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 3605.0, "invoice": "TB 060426-1"}, {"date": "2026-06-06", "customer": "JR's Food Trailers Sales & Repairs, Inc.", "amount": 1891.48, "invoice": "JR 060426-1"}, {"date": "2026-06-06", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 1202.17, "invoice": "MVA 060526-1"}, {"date": "2026-06-06", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 1096.0, "invoice": "Rancho 060826-1"}, {"date": "2026-06-06", "customer": "Bigticket Sales", "amount": 4916.78, "invoice": "BT 060826-1"}, {"date": "2026-06-06", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 1124.66, "invoice": "TBUILDER 060826-1"}, {"date": "2026-06-06", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 3191.93, "invoice": "Proyecto Burgers Vida-1"}, {"date": "2026-06-15", "customer": "JR's Food Trailers Sales & Repairs, Inc.", "amount": 638.39, "invoice": "JR 061526-1"}, {"date": "2026-06-15", "customer": "Birrieria el Conejo", "amount": 2295.04, "invoice": "Proyecto BC-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 1141.36, "invoice": "TN4042F-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 1141.36, "invoice": "TN4491D-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 1230.34, "invoice": "TN7064-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 1141.36, "invoice": "TN61115-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 1141.36, "invoice": "TN61118-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 1141.36, "invoice": "TN4244C-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 1141.36, "invoice": "TN61026B-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 1141.36, "invoice": "TN61121-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 1141.36, "invoice": "TN61124-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 2298.19, "invoice": "TN61117-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 1152.96, "invoice": "TN7039-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 4913.92, "invoice": "TN61110-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 2236.29, "invoice": "TN61110-B-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 2294.32, "invoice": "TN61117-B-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 4956.97, "invoice": "TN61131-1"}, {"date": "2026-06-06", "customer": "Titan Food Trailers, LLC", "amount": 3203.54, "invoice": "TST-1"}, {"date": "2026-06-15", "customer": "Bigticket Sales", "amount": 4327.4, "invoice": "BTK 061526-1"}, {"date": "2026-06-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 3924.38, "invoice": "Proyecto Donnell-1"}, {"date": "2026-06-15", "customer": "Artisan Metals", "amount": 5097.24, "invoice": "Artisan 051126-1"}, {"date": "2026-06-15", "customer": "Texas Built Food Trailers Inc.", "amount": 3626.04, "invoice": "Jill 061626-1"}, {"date": "2026-06-15", "customer": "Think Big Trailers", "amount": 1592.52, "invoice": "Kim TB-1"}, {"date": "2026-06-15", "customer": "Remux Food Trailers, LLC", "amount": 5192.0, "invoice": "Remux 061226-1"}, {"date": "2026-06-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 795.62, "invoice": "T145(2)-1"}, {"date": "2026-06-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3596.33, "invoice": "T162-1"}, {"date": "2026-06-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 236.44, "invoice": "T163(2)-1"}, {"date": "2026-06-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2172.96, "invoice": "T163-1"}, {"date": "2026-06-15", "customer": "Think Big Trailers", "amount": 3270.35, "invoice": "Kristen-1"}, {"date": "2026-06-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 888.67, "invoice": "Project Casi-Loko-1"}, {"date": "2026-06-15", "customer": "Think Big Trailers", "amount": 2648.78, "invoice": "Surgess-1"}, {"date": "2026-06-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 1195.52, "invoice": "Projecto Jena-1"}, {"date": "2026-06-15", "customer": "MVA Restaurant Equipment - Dallas", "amount": 4728.68, "invoice": "T163-2"}, {"date": "2026-06-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 1547.59, "invoice": "UFT103-1"}, {"date": "2026-06-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 2027.36, "invoice": "UFT233-1"}, {"date": "2026-06-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 3191.93, "invoice": "UFT247-1"}, {"date": "2026-06-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 3590.44, "invoice": "UFT259-1"}, {"date": "2026-06-15", "customer": "Birrieria el Conejo", "amount": 1663.36, "invoice": "BC 062526-1"}, {"date": "2026-06-15", "customer": "Alvarez Legacy Ventures INC", "amount": 3718.13, "invoice": "Javier Romero-1"}, {"date": "2026-06-15", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 3455.03, "invoice": "RT 062226-1"}, {"date": "2026-06-15", "customer": "Alvarez Legacy Ventures INC", "amount": 3141.94, "invoice": "Steven Lopez-1"}, {"date": "2026-06-15", "customer": "Think Big Trailers", "amount": 1260.65, "invoice": "TB 062326-1"}, {"date": "2026-06-15", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 4708.58, "invoice": "UFT169-1"}, {"date": "2026-06-15", "customer": "Alvarez Legacy Ventures INC", "amount": 4095.67, "invoice": "Fresno Garantias-1"}, {"date": "2026-06-15", "customer": "Alvarez Legacy Ventures INC", "amount": 2671.27, "invoice": "Ohio Garantias-1"}, {"date": "2026-06-15", "customer": "Alvarez Legacy Ventures INC", "amount": 1007.76, "invoice": "Sacramento Garantias-1"}, {"date": "2026-06-15", "customer": "Titan Food Trailers, LLC", "amount": 576.48, "invoice": "TN4381D-1"}, {"date": "2026-06-15", "customer": "Titan Food Trailers, LLC", "amount": 576.48, "invoice": "TN4515B-1"}, {"date": "2026-06-15", "customer": "Titan Food Trailers, LLC", "amount": 576.48, "invoice": "TN4612E-1"}, {"date": "2026-06-15", "customer": "Titan Food Trailers, LLC", "amount": 2580.63, "invoice": "TN61092-1"}, {"date": "2026-06-15", "customer": "Titan Food Trailers, LLC", "amount": 1141.36, "invoice": "TN61129-1"}, {"date": "2026-06-15", "customer": "Titan Food Trailers, LLC", "amount": 479.76, "invoice": "089-TN4612E-1"}, {"date": "2026-06-15", "customer": "Titan Food Trailers, LLC", "amount": 2294.32, "invoice": "093-TN61130-1"}, {"date": "2026-06-15", "customer": "Titan Food Trailers, LLC", "amount": 1152.96, "invoice": "094-TN7050B-1"}, {"date": "2026-06-15", "customer": "Titan Food Trailers, LLC", "amount": 1152.96, "invoice": "095-TN7049B-1"}, {"date": "2026-06-15", "customer": "Titan Food Trailers, LLC", "amount": 576.48, "invoice": "096-TN4529C-1"}, {"date": "2026-06-15", "customer": "Titan Food Trailers, LLC", "amount": 4789.83, "invoice": "097-TN61130-1"}, {"date": "2026-07-01", "customer": "Trailer Builder/Utility Trailer LLC", "amount": 4540.0, "invoice": "T Builder 063026-1"}, {"date": "2026-07-02", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2297.0, "invoice": "T161"}, {"date": "2026-07-02", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3118.0, "invoice": "T168"}, {"date": "2026-07-02", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3122.0, "invoice": "T169"}, {"date": "2026-07-02", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2203.0, "invoice": "T170"}, {"date": "2026-07-02", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3115.0, "invoice": "T171"}, {"date": "2026-07-02", "customer": "MVA Restaurant Equipment - Dallas", "amount": 1505.0, "invoice": "T166-B"}, {"date": "2026-07-02", "customer": "JR's Food Trailers Sales & Repairs, Inc.", "amount": 12849.0, "invoice": "JR 063026"}, {"date": "2026-07-05", "customer": "Remux Food Trailers, LLC", "amount": 3638.0, "invoice": "Remux 070226"}, {"date": "2026-07-02", "customer": "Titan Food Trailers, LLC", "amount": 2198.0, "invoice": "100-TN61081"}, {"date": "2026-07-02", "customer": "Titan Food Trailers, LLC", "amount": 1045.0, "invoice": "101-TN3152E"}, {"date": "2026-07-02", "customer": "Titan Food Trailers, LLC", "amount": 2198.0, "invoice": "102-TN4600C"}, {"date": "2026-07-02", "customer": "Titan Food Trailers, LLC", "amount": 2198.0, "invoice": "103-TN4429B"}, {"date": "2026-07-02", "customer": "Titan Food Trailers, LLC", "amount": 971.0, "invoice": "104-TN61128"}, {"date": "2026-07-06", "customer": "Think Big Trailers", "amount": 2539.0, "invoice": "Cerulli-1"}, {"date": "2026-07-06", "customer": "Think Big Trailers", "amount": 2129.0, "invoice": "Aliye-1"}, {"date": "2026-07-06", "customer": "Think Big Trailers", "amount": 5229.0, "invoice": "Lasha Wanti-1"}, {"date": "2026-07-07", "customer": "Premier Food Trailers LLC", "amount": 3884.0, "invoice": "Premier 070726-1"}, {"date": "2026-07-07", "customer": "Mariscos los Mochis", "amount": 12482.0, "invoice": "MLM 062626"}, {"date": "2026-07-08", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 2759.0, "invoice": "RT 070826"}, {"date": "2026-07-10", "customer": "ABA Manufacturing LLC - Rancho Trailers", "amount": 1139.0, "invoice": "RT 071026"}, {"date": "2026-07-13", "customer": "MVA Restaurant Equipment - San Antonio (Universal Food Trailers)", "amount": 4012.0, "invoice": "UFT2604252-1"}, {"date": "2026-07-13", "customer": "Bigticket Sales", "amount": 4309.0, "invoice": "BT 070926-1"}, {"date": "2026-07-13", "customer": "Bigticket Sales", "amount": 1139.0, "invoice": "BT 071026-1"}, {"date": "2026-07-14", "customer": "Mobile Kitchen Innovations LLC", "amount": 7301.0, "invoice": "Equipment 62626-1"}, {"date": "2026-07-14", "customer": "Alvarez Legacy Ventures INC", "amount": 5267.0, "invoice": "Marcos Gallegos 23x8-1"}, {"date": "2026-07-19", "customer": "Birrieria el Conejo", "amount": 4426.0, "invoice": "BC 072026"}, {"date": "2026-07-21", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2210.0, "invoice": "T175-1"}, {"date": "2026-07-21", "customer": "MVA Restaurant Equipment - Dallas", "amount": 4496.0, "invoice": "T173-1"}, {"date": "2026-07-21", "customer": "MVA Restaurant Equipment - Dallas", "amount": 942.0, "invoice": "T176-1"}, {"date": "2026-07-21", "customer": "MVA Restaurant Equipment - Dallas", "amount": 2770.0, "invoice": "T177-1"}, {"date": "2026-07-21", "customer": "MVA Restaurant Equipment - Dallas", "amount": 3115.0, "invoice": "T172-1"}, {"date": "2026-07-21", "customer": "Think Big Trailers", "amount": 6764.0, "invoice": "Franklin 072026-1"}, {"date": "2026-07-21", "customer": "Think Big Trailers", "amount": 1930.0, "invoice": "Aliye 072026-1"}];
+
+/* ===== Parámetros de negocio ===== */
+const META_MENSUAL = 170000;    // Meta base mensual (USD)
+const META_ANUAL   = 2040000;   // Meta anual (12 × 170k)
+const META_STRETCH = 250000;    // Meta ambiciosa mensual (USD)
+const MESES_DATA   = [1,2,3,4,5,6,7];
+const MES_S = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const MES_L = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+/* Plan ago–dic (fijo): Oct/Nov/Dic temporada baja (~55–70k); Ago/Sep se elevan
+   para que, sumado a julio proyectado, el cierre alcance la meta anual. */
+const PLAN = {8:310000, 9:295254.65, 10:68000, 11:60000, 12:55000};
+
+/* ===== Formato ===== */
+const money  = n => '$' + Math.round(n).toLocaleString('en-US');
+const money2 = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct    = n => (n*100).toFixed(1) + '%';
+const monthNum = d => parseInt(d.slice(5,7),10);
+
+/* ===== Estado ===== */
+let selected = new Set(MESES_DATA);   // panel general
+let detailMonth = 7;                  // vista por mes (independiente)
+let sortKey='date', sortDir='asc', searchTerm='';
+let charts={};
+
+/* Fuentes de Chart.js más grandes para lectura sin zoom */
+if(window.Chart){ Chart.defaults.font.family="'Inter',sans-serif"; Chart.defaults.font.size=13; Chart.defaults.color='#4F4A40'; }
+
+/* ===== Agregados base ===== */
+function realPorMes(){ const a={}; MESES_DATA.forEach(m=>a[m]=0); salesData.forEach(r=>a[monthNum(r.date)]+=r.amount); return a; }
+const rowsSel = () => salesData.filter(r=>selected.has(monthNum(r.date)));
+const selArr  = () => [...selected].sort((a,b)=>a-b);
+const realTotal = () => salesData.reduce((s,r)=>s+r.amount,0);
+const planTotal = () => Object.values(PLAN).reduce((s,v)=>s+v,0);
+/* Julio en curso: corte al día 5 de 31. Proyección lineal a mes completo. */
+const PARCIAL={mes:7,dia:21,dias:31};
+const julActual=()=> (realPorMes()[PARCIAL.mes]||0);
+const julProj=()=> (PARCIAL.dia>0? julActual()*PARCIAL.dias/PARCIAL.dia : julActual());
+const realCompletos=()=>{const r=realPorMes();let s2=0;for(let m=1;m<=6;m++)s2+=(r[m]||0);return s2;};
+const cierreAnual = () => realCompletos() + julProj() + planTotal();
+
+/* ===== Botones de mes ===== */
+function renderMonthBtns(){
+  const c=document.getElementById('monthBtns'); c.innerHTML='';
+  MESES_DATA.forEach(m=>{
+    const b=document.createElement('div');
+    b.className='mbtn'+(selected.has(m)?' on':'');
+    b.textContent=MES_S[m-1];
+    b.onclick=()=>{ selected.has(m)?selected.delete(m):selected.add(m); if(selected.size===0)selected.add(m); renderGeneral(); };
+    c.appendChild(b);
+  });
+}
+function selAll(v){ selected = v ? new Set(MESES_DATA) : new Set([MESES_DATA[MESES_DATA.length-1]]); renderGeneral(); }
+
+/* ===== KPIs ===== */
+function updateKPIs(rows){
+  const total=rows.reduce((s,r)=>s+r.amount,0);
+  const count=rows.length, avg=count?total/count:0;
+  const byC={}; rows.forEach(r=>byC[r.customer]=(byC[r.customer]||0)+r.amount);
+  let topN='—',topV=0; for(const c in byC) if(byC[c]>topV){topV=byC[c];topN=c;}
+  const n=selected.size, metaAcum=META_MENSUAL*n, cumpl=metaAcum?total/metaAcum:0;
+  const cCol=cumpl>=1?'var(--pos)':cumpl>=0.8?'var(--warn)':'var(--neg)';
+  const real=realPorMes(), sobre=selArr().filter(m=>real[m]>=META_MENSUAL).length;
+
+  const cards=[
+    {a:'var(--clay)', lbl:'Ventas del periodo', val:money(total), sub:selArr().map(m=>MES_S[m-1]).join(' · ')},
+    {a:'var(--slate)',lbl:'Facturas', val:count.toLocaleString('en-US'), sub:'Ticket promedio '+money2(avg)},
+    {a:'var(--sage)', lbl:'Cliente top', val:'<span style="font-size:1.02rem">'+(count?topN:'—')+'</span>', sub:count?money(topV)+' · '+pct(total?topV/total:0)+' del total':'—'},
+    {a:cCol,          lbl:'Cumplimiento vs meta', val:pct(cumpl), sub:money(total)+' de '+money(metaAcum)+(selected.has(PARCIAL.mes)?' · jul en curso':'')},
+    {a:'var(--gold)', lbl:'Meta mensual', val:money(META_MENSUAL), sub:'Meta ambiciosa '+money(META_STRETCH), meta:true},
+    {a:'var(--plum)', lbl:'Meta anual 2026', val:money(META_ANUAL), sub:'Objetivo de cierre del ejercicio', meta:true},
+    {a:'var(--terra)',lbl:'Meses sobre meta base', val:sobre+' / '+n, sub:'Alcanzaron o superaron '+money(META_MENSUAL)},
+    {a:'var(--clay-2)',lbl:'Proyección de cierre', val:money(cierreAnual()), sub:'Real ene–jun + jul proyectado + plan'},
+  ];
+  document.getElementById('kpis').innerHTML=cards.map(c=>
+    `<div class="kpi${c.meta?' meta-card':''}" style="--a:${c.a}"><div class="lbl">${c.lbl}</div><div class="val">${c.val}</div><div class="sub">${c.sub}</div></div>`).join('');
+  document.getElementById('kpiScope').textContent = n+' de '+MESES_DATA.length+' meses seleccionados';
+}
+
+/* ===== Vista por mes (independiente del panel general) ===== */
+function fillMonthSelect(){
+  const s=document.getElementById('detailMonth');
+  s.innerHTML=MESES_DATA.map(m=>`<option value="${m}"${m===detailMonth?' selected':''}>${MES_L[m-1]} 2026</option>`).join('');
+  s.onchange=e=>{ detailMonth=+e.target.value; updateMonthDetail(); };
+}
+function updateMonthDetail(){
+  const m=detailMonth;
+  const rows=salesData.filter(r=>monthNum(r.date)===m);
+  const total=rows.reduce((s,r)=>s+r.amount,0), count=rows.length, avg=count?total/count:0;
+  const c=total/META_MENSUAL, cls=c>=1?'green':c>=0.8?'yellow':'red';
+  const real=realPorMes();
+  const prev=m>1?real[m-1]:null;
+  const delta=prev!=null&&prev>0?(total-prev)/prev:null;
+  const byC={}; rows.forEach(r=>byC[r.customer]=(byC[r.customer]||0)+r.amount);
+  const top=Object.entries(byC).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const mx=top.length?top[0][1]:1;
+  const stretch=total>=META_STRETCH;
+
+  const enCurso=(m===PARCIAL.mes);
+  const proj=enCurso?julProj():total, cc=enCurso?proj/META_MENSUAL:c;
+  document.getElementById('mdBig').innerHTML=
+    `<div class="md-big">
+      <div class="mm">${MES_L[m-1]} 2026 ${enCurso?'<span style="font-size:.62rem;color:var(--slate);font-weight:700;letter-spacing:.04em">EN CURSO</span>':''}</div>
+      <div class="mv num">${money(total)}</div>
+      <div class="mc">${count} facturas · ticket promedio ${money2(avg)}${enCurso?` · al día ${PARCIAL.dia} de ${PARCIAL.dias}`:''}</div>
+      <div class="md-badges">
+        ${enCurso
+          ? `<span class="badge ${cc>=1?'green':cc>=0.8?'yellow':'red'}"><span class="sema ${cc>=1?'green':cc>=0.8?'yellow':'red'}"></span> Proyecta ${money(proj)} · ${pct(cc)} de la meta</span><span class="badge gray">Real al día ${PARCIAL.dia}: ${money(total)} (${pct(c)})</span>`
+          : `<span class="badge ${cls}"><span class="sema ${cls}"></span> ${pct(c)} de la meta base</span>${stretch?`<span class="badge gold">★ Superó meta ambiciosa</span>`:`<span class="badge gray">${pct(total/META_STRETCH)} de meta ambiciosa</span>`}${delta!=null?`<span class="badge ${delta>=0?'green':'red'}">${delta>=0?'▲':'▼'} ${pct(Math.abs(delta))} vs ${MES_S[m-2]}</span>`:''}`}
+      </div>
+    </div>`;
+
+  document.getElementById('mdTop').innerHTML=top.map(([nm,v])=>
+    `<div class="mini-row"><span class="nm" title="${nm}">${nm}</span><div class="mini-bar"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div><span class="vv num">${money(v)}</span></div>`).join('')
+    || '<div style="color:var(--ink-3)">Sin datos</div>';
+}
+
+/* ===== Pronóstico (hero) — plan de cierre fijo ===== */
+function updateHero(){
+  const cierre=cierreAnual(), dif=cierre-META_ANUAL, pos=dif>=-1;
+  const prog=Math.min(cierre/META_ANUAL,1.2);
+  document.getElementById('hero').innerHTML=
+    '<div class="eyebrow">Plan de cierre 2026</div>'+
+    '<div class="hero-grid">'+
+      '<div class="hero-main"><div class="big num">'+money(cierre)+'</div><div class="cap">Ventas planeadas al 31 de diciembre de 2026</div></div>'+
+      '<div class="hero-cell"><div class="hl">Meta anual</div><div class="hv num">'+money(META_ANUAL)+'</div></div>'+
+      '<div class="hero-cell"><div class="hl">Diferencia vs meta</div><div class="hv num '+(Math.abs(dif)<1?'':(dif>0?'pos':'neg'))+'">'+(Math.abs(dif)<1?'En línea':(dif>0?'+':'−')+money(Math.abs(dif)))+'</div></div>'+
+    '</div>'+
+    '<div class="hbar"><i style="width:'+(prog/1.2*100)+'%"></i></div>'+
+    '<div class="hbar-cap"><span>Real ene–jun '+money(realCompletos())+' + Jul proy. '+money(julProj())+' + Plan ago–dic '+money(planTotal())+'</span><span>Avance del plan: '+pct(cierre/META_ANUAL)+'</span></div>';
+}
+
+/* ===== Cumplimiento de metas ===== */
+function updateMetas(rows){
+  const real=realPorMes(), sel=selArr();
+  const realAcum=sel.reduce((s,m)=>s+real[m],0);
+  const metaEsper=META_MENSUAL*sel.length;
+  const faltante=META_ANUAL-realCompletos()-julProj();
+  const adelanto=realAcum-metaEsper;
+  document.getElementById('metaScope').textContent='Meses seleccionados: '+(sel.map(m=>MES_S[m-1]).join(', '));
+
+  document.getElementById('annualPanel').innerHTML=
+    '<h3>Contra meta anual</h3>'+
+    '<div class="stat-row"><span class="k">Meta anual 2026</span><span class="v num">'+money(META_ANUAL)+'</span></div>'+
+    '<div class="stat-row"><span class="k">Real ene – jun (6 meses completos)</span><span class="v num">'+money(realCompletos())+'</span></div>'+
+    '<div class="stat-row"><span class="k">Julio al día '+PARCIAL.dia+' (en curso)</span><span class="v num" style="color:var(--slate)">'+money(julActual())+'</span></div>'+
+    '<div class="stat-row"><span class="k">Avance real sobre meta</span><span class="v num" style="color:var(--clay)">'+pct((realCompletos()+julActual())/META_ANUAL)+'</span></div>'+
+    '<div class="stat-row"><span class="k">Faltante para la meta</span><span class="v num" style="color:var(--neg)">'+money(META_ANUAL-realCompletos()-julActual())+'</span></div>';
+
+  const ahead=adelanto>=0;
+  document.getElementById('statusPanel').innerHTML=
+    '<h3>Periodo seleccionado vs meta</h3>'+
+    '<div class="stat-row"><span class="k">Meta esperada ('+sel.length+' mes'+(sel.length>1?'es':'')+')</span><span class="v num">'+money(metaEsper)+'</span></div>'+
+    '<div class="stat-row"><span class="k">Real del periodo</span><span class="v num">'+money(realAcum)+'</span></div>'+
+    '<div class="stat-row"><span class="k">'+(ahead?'Adelanto vs meta':'Rezago vs meta')+'</span><span class="v num" style="color:'+(ahead?'var(--pos)':'var(--neg)')+'">'+(ahead?'+':'−')+money(Math.abs(adelanto))+'</span></div>'+
+    '<div class="stat-row"><span class="k">Meta ambiciosa esperada</span><span class="v num" style="color:var(--gold)">'+money(META_STRETCH*sel.length)+'</span></div>';
+
+  document.getElementById('metaCards').innerHTML=sel.map(m=>{
+    if(m===PARCIAL.mes){
+      const r=real[m], proj=julProj(), c=proj/META_MENSUAL, cls=c>=1?'green':c>=0.8?'yellow':'red', w=Math.min(c*100,100);
+      return `<div class="gcard g-${cls}">
+        <div class="gc-top"><span class="gc-mes">${MES_S[m-1]} <span style="font-size:.58rem;color:var(--slate);font-weight:700;letter-spacing:.04em">EN CURSO</span></span><span class="sema ${cls}"></span></div>
+        <div class="gc-val num">${money(proj)}</div>
+        <div class="row"><span>Proyección del mes</span><b>${pct(c)}</b></div>
+        <div class="gbar"><i class="${cls}" style="width:${w}%"></i></div>
+        <div class="row" style="color:var(--ink-3)"><span>Real al día ${PARCIAL.dia}</span><span>${money(r)} · ${PARCIAL.dia}/${PARCIAL.dias} días</span></div>
+      </div>`;
+    }
+    const r=real[m], c=r/META_MENSUAL, cls=c>=1?'green':c>=0.8?'yellow':'red', w=Math.min(c*100,100), stretch=r>=META_STRETCH;
+    return `<div class="gcard g-${cls}">
+      <div class="gc-top"><span class="gc-mes">${MES_S[m-1]}</span><span class="sema ${cls}"></span></div>
+      <div class="gc-val num">${money(r)}</div>
+      <div class="row"><span>Meta ${money(META_MENSUAL)}</span><b>${pct(c)}</b></div>
+      <div class="gbar"><i class="${cls}" style="width:${w}%"></i></div>
+      ${stretch?'<div class="stretch-tag">★ Superó la meta ambiciosa ('+money(META_STRETCH)+')</div>':'<div class="row" style="color:var(--ink-3)"><span>a meta ambiciosa</span><span>'+pct(r/META_STRETCH)+'</span></div>'}
+    </div>`;
+  }).join('');
+}
+
+/* ===== Plan de meses siguientes ===== */
+function updateProj(){
+  const realJun=realCompletos();
+  const q3=PLAN[8]+PLAN[9], q4=PLAN[10]+PLAN[11]+PLAN[12];
+  document.getElementById('projPanel').innerHTML=
+    '<h3>Estimación mensual jul – dic</h3>'+
+    '<div class="stat-row"><span class="k">Jul 2026 · en curso ('+PARCIAL.dia+'/'+PARCIAL.dias+' días)</span><span class="v num" style="color:var(--slate)">'+money(julProj())+'</span></div>'+
+    [8,9,10,11,12].map(mm=>{
+      const bajo=mm>=10;
+      return '<div class="stat-row"><span class="k">'+MES_S[mm-1]+' 2026'+(bajo?' · temporada baja':'')+'</span><span class="v num"'+(bajo?' style="color:var(--slate)"':'')+'>'+money(PLAN[mm])+'</span></div>';
+    }).join('')+
+    '<div class="stat-row" style="border-top:2px solid var(--line-2)"><span class="k"><b>Total jul (proy.) + ago – dic</b></span><span class="v num" style="color:var(--clay)">'+money(julProj()+planTotal())+'</span></div>';
+
+  document.getElementById('projPanel2').innerHTML=
+    '<h3>Ruta hacia la meta anual</h3>'+
+    '<div class="stat-row"><span class="k">Real ene – jun (completo)</span><span class="v num">'+money(realJun)+'</span></div>'+
+    '<div class="stat-row"><span class="k">Julio proyectado (mes completo)</span><span class="v num" style="color:var(--slate)">'+money(julProj())+'</span></div>'+
+    '<div class="stat-row"><span class="k">Plan ago – sep (recuperación)</span><span class="v num">'+money(q3)+'</span></div>'+
+    '<div class="stat-row"><span class="k">Plan oct – dic (temporada baja)</span><span class="v num" style="color:var(--slate)">'+money(q4)+'</span></div>'+
+    '<div class="stat-row" style="border-top:2px solid var(--line-2)"><span class="k"><b>Cierre 2026 proyectado</b></span><span class="v num" style="color:'+(cierreAnual()>=META_ANUAL-1?'var(--pos)':'var(--warn)')+'">'+money(cierreAnual())+'</span></div>'+
+    '<div class="stat-row"><span class="k">Meta anual</span><span class="v num">'+money(META_ANUAL)+'</span></div>'+
+    '<div class="stat-row"><span class="k">Resultado</span><span class="v" style="color:'+(cierreAnual()>=META_ANUAL-1?'var(--pos)':'var(--warn)')+'">'+(cierreAnual()>=META_ANUAL-1?'Alcanza la meta ✓':'Proyecta '+pct(cierreAnual()/META_ANUAL)+' de la meta')+'</span></div>';
+}
+
+/* ===== Chart: Real vs Plan vs metas ===== */
+function chartMeta(){
+  const real=realPorMes();
+  const labels=MES_S.slice(0,12);
+  const realBars=[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>MESES_DATA.includes(m)?(real[m]||0):null);
+  const planBars=[1,2,3,4,5,6,7,8,9,10,11,12].map(m=> m===PARCIAL.mes?julProj() : (PLAN[m]!=null?PLAN[m]:null));
+  const metaLine=labels.map(()=>META_MENSUAL), stretchLine=labels.map(()=>META_STRETCH);
+  if(charts.meta)charts.meta.destroy();
+  charts.meta=new Chart(document.getElementById('chMeta'),{
+    data:{labels,datasets:[
+      {type:'bar',label:'Real (ene–jul)',data:realBars,backgroundColor:'#C75634',borderRadius:5,maxBarThickness:50,order:3},
+      {type:'bar',label:'Proyección (jul + ago–dic)',data:planBars,backgroundColor:'rgba(201,146,55,.6)',borderColor:'#C99237',borderWidth:1.5,borderRadius:5,maxBarThickness:50,order:3},
+      {type:'line',label:'Meta base ('+money(META_MENSUAL)+')',data:metaLine,borderColor:'#46707C',borderWidth:2,borderDash:[6,4],pointRadius:0,order:1},
+      {type:'line',label:'Meta ambiciosa ('+money(META_STRETCH)+')',data:stretchLine,borderColor:'#8E5A72',borderWidth:2,borderDash:[2,3],pointRadius:0,order:1},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{font:{size:12.5},usePointStyle:true,boxWidth:9,padding:14}},
+        tooltip:{callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y==null?'—':money(c.parsed.y))}}},
+      scales:{y:{beginAtZero:true,ticks:{font:{size:12.5},callback:v=>money(v)},grid:{color:'#EAE4D6'}},x:{ticks:{font:{size:13}},grid:{display:false}}}}
+  });
+}
+
+/* ===== Chart: Tendencia mensual ===== */
+function chartTrend(rows){
+  const sel=selArr(), byM={}; sel.forEach(m=>byM[m]=0);
+  rows.forEach(r=>byM[monthNum(r.date)]+=r.amount);
+  const vals=sel.map(m=>byM[m]), max=Math.max(...vals,0);
+  const colors=vals.map(v=>v===max&&max>0?'#E07A4E':'#C75634');
+  if(charts.trend)charts.trend.destroy();
+  charts.trend=new Chart(document.getElementById('chTrend'),{
+    type:'bar',
+    data:{labels:sel.map(m=>MES_S[m-1]),datasets:[{data:vals,backgroundColor:colors,borderRadius:6,maxBarThickness:70}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>money(c.parsed.y)}}},
+      scales:{y:{beginAtZero:true,ticks:{font:{size:12.5},callback:v=>money(v)},grid:{color:'#EAE4D6'}},x:{ticks:{font:{size:13}},grid:{display:false}}}}
+  });
+}
+
+/* ===== Chart: Participación por cliente (dona) ===== */
+function chartPart(rows){
+  const byC={}; rows.forEach(r=>byC[r.customer]=(byC[r.customer]||0)+r.amount);
+  const sorted=Object.entries(byC).sort((a,b)=>b[1]-a[1]);
+  const top=sorted.slice(0,7), otros=sorted.slice(7).reduce((s,x)=>s+x[1],0);
+  const labels=top.map(t=>t[0]).concat(otros>0?['Otros']:[]);
+  const vals=top.map(t=>t[1]).concat(otros>0?[otros]:[]);
+  const tot=vals.reduce((s,v)=>s+v,0);
+  const palette=['#C75634','#46707C','#5E8A66','#C99237','#8E5A72','#A8412A','#E07A4E','#B7AE9F'];
+  if(charts.part)charts.part.destroy();
+  charts.part=new Chart(document.getElementById('chPart'),{
+    type:'doughnut',
+    data:{labels,datasets:[{data:vals,backgroundColor:palette,borderColor:'#fff',borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'56%',
+      plugins:{legend:{position:'right',labels:{font:{size:12.5},usePointStyle:true,boxWidth:9,padding:11,
+        generateLabels:ch=>{const d=ch.data;return d.labels.map((l,i)=>{const v=d.datasets[0].data[i];const nm=l.length>20?l.slice(0,19)+'…':l;
+          return{text:nm+'  '+pct(v/tot),fillStyle:d.datasets[0].backgroundColor[i],strokeStyle:'#fff',index:i};});}}},
+        tooltip:{callbacks:{label:c=>c.label+': '+money(c.parsed)+' ('+pct(c.parsed/tot)+')'}}}}
+  });
+}
+
+/* ===== Chart: Top 10 clientes ===== */
+function chartTop(rows){
+  const byC={}; rows.forEach(r=>byC[r.customer]=(byC[r.customer]||0)+r.amount);
+  const top=Object.entries(byC).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const labels=top.map(t=>t[0]), vals=top.map(t=>t[1]);
+  const colors=vals.map((_,i)=>{const t=top.length>1?i/(top.length-1):0;const l=(a,b)=>Math.round(a+(b-a)*t);return `rgb(${l(199,224)},${l(86,190)},${l(52,120)})`;});
+  if(charts.top)charts.top.destroy();
+  charts.top=new Chart(document.getElementById('chTop'),{
+    type:'bar',
+    data:{labels,datasets:[{data:vals,backgroundColor:colors,borderRadius:5}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>money(c.parsed.x)}}},
+      scales:{x:{beginAtZero:true,ticks:{font:{size:12.5},callback:v=>money(v)},grid:{color:'#EAE4D6'}},
+        y:{grid:{display:false},ticks:{font:{size:12.5},callback:function(v){const l=this.getLabelForValue(v);return l.length>32?l.slice(0,31)+'…':l;}}}}}
+  });
+}
+
+/* ===== Mapa de calor: clientes x mes ===== */
+function fmtK(n){ if(!n) return ''; if(n>=1000) return '$'+(n/1000).toFixed(n>=10000?0:1)+'k'; return '$'+Math.round(n); }
+function heatColor(t){ if(t<=0) return '#F7F3EA'; const a=[251,237,228], b=[168,65,42]; const c=a.map((v,i)=>Math.round(v+(b[i]-v)*t)); return 'rgb('+c[0]+','+c[1]+','+c[2]+')'; }
+function updateHeatmap(){
+  const sel=selArr(), rows=rowsSel(), LIM=15;
+  const byC={};
+  rows.forEach(r=>{const m=monthNum(r.date); const o=byC[r.customer]=byC[r.customer]||{tot:0}; o[m]=(o[m]||0)+r.amount; o.tot+=r.amount;});
+  const clients=Object.entries(byC).sort((a,b)=>b[1].tot-a[1].tot);
+  const shown=clients.slice(0,LIM);
+  let maxCell=0; shown.forEach(x=>sel.forEach(m=>{if((x[1][m]||0)>maxCell)maxCell=x[1][m]||0;}));
+  let h='<table class="heat"><thead><tr><th class="cli">Cliente</th>'+sel.map(m=>'<th>'+MES_S[m-1]+'</th>').join('')+'<th>Total</th></tr></thead><tbody>';
+  shown.forEach(x=>{const nm=x[0], o=x[1];
+    h+='<tr><td class="cli" title="'+nm+'">'+nm+'</td>';
+    sel.forEach(m=>{const v=o[m]||0; const t=(maxCell&&v)?Math.pow(v/maxCell,0.6):0; const col=t>0.55?'#fff':'var(--ink-2)';
+      h+='<td class="cell" style="background:'+heatColor(t)+';color:'+col+'" title="'+nm+' - '+MES_S[m-1]+' 2026: '+money2(v)+'">'+fmtK(v)+'</td>';});
+    h+='<td class="cell tot" style="background:var(--bg-soft)" title="Total '+nm+': '+money2(o.tot)+'">'+fmtK(o.tot)+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  document.getElementById('heatWrap').innerHTML=h;
+  const steps=[0,.2,.4,.6,.8,1];
+  document.getElementById('heatLegend').innerHTML='<span>Menor compra</span><span class="scale">'+steps.map(t=>'<i style="background:'+heatColor(t)+'"></i>').join('')+'</span><span>Mayor compra</span><span>&nbsp;·&nbsp; celda mas alta '+money(maxCell)+(clients.length>LIM?' &nbsp;·&nbsp; mostrando top '+LIM+' de '+clients.length+' clientes':'')+'</span>';
+}
+
+/* ===== Insights ===== */
+function updateInsights(rows){
+  const real=realPorMes(), sel=selArr();
+  const total=rows.reduce((s,r)=>s+r.amount,0);
+  const vv=sel.filter(m=>m!==PARCIAL.mes).map(m=>({m,v:real[m]})); const vals=vv.length?vv:sel.map(m=>({m,v:real[m]}));
+  const mejor=vals.reduce((a,b)=>b.v>a.v?b:a,vals[0]), peor=vals.reduce((a,b)=>b.v<a.v?b:a,vals[0]);
+  const byC={}; rows.forEach(r=>byC[r.customer]=(byC[r.customer]||0)+r.amount);
+  const cs=Object.entries(byC).sort((a,b)=>b[1]-a[1]);
+  const top3=cs.slice(0,3).reduce((s,x)=>s+x[1],0);
+  const sobre=sel.filter(m=>real[m]>=META_MENSUAL).length;
+  const stretch=sel.filter(m=>real[m]>=META_STRETCH).length;
+  const cumpl=total/(META_MENSUAL*sel.length);
+  const crec=sel.length>=2?(real[sel[sel.length-1]]-real[sel[0]])/(real[sel[0]]||1):0;
+  const faltante=META_ANUAL-realCompletos()-julProj();
+
+  const items=[
+    {a:'var(--clay)',t:'Mejor mes',c:`<b>${MES_S[mejor.m-1]}</b> lideró con <b>${money(mejor.v)}</b>, el <b>${pct(mejor.v/META_MENSUAL)}</b> de la meta mensual.`},
+    {a:'var(--neg)',t:'Mes más débil',c:`<b>${MES_S[peor.m-1]}</b> registró <b>${money(peor.v)}</b> (<b>${pct(peor.v/META_MENSUAL)}</b> de meta), la principal oportunidad de mejora.`},
+    {a:'var(--sage)',t:'Concentración de cartera',c:`Los 3 clientes principales aportan el <b>${pct(top3/total)}</b> de la venta. ${top3/total>0.5?'Alta dependencia: conviene diversificar.':'Cartera razonablemente distribuida.'}`},
+    {a:'var(--slate)',t:'Cumplimiento de meta base',c:`Cumplimiento del <b>${pct(cumpl)}</b> en el periodo. <b>${sobre}</b> de <b>${sel.length}</b> meses alcanzaron los ${money(META_MENSUAL)}.`},
+    {a:'var(--gold)',t:'Meta ambiciosa',c:`<b>${stretch}</b> mes${stretch===1?'':'es'} superó los <b>${money(META_STRETCH)}</b>. ${stretch===0?'Aún sin alcanzarse; es el siguiente techo comercial a conquistar.':'Prueba de que el potencial es mayor.'}`},
+    {a:'var(--plum)',t:'Ruta a la meta anual',c:`Restan <b>${money(faltante)}</b> por vender en ago–dic. El plan concentra el esfuerzo en <b>ago–sep</b>, ya que <b>oct–dic</b> es temporada baja.`},
+  ];
+  if(selected.has(PARCIAL.mes)) items.push({a:'var(--slate)',t:'Julio en curso',c:`Al día ${PARCIAL.dia} lleva <b>${money(julActual())}</b>; al ritmo actual proyecta <b>${money(julProj())}</b> para el mes (${pct(julProj()/META_MENSUAL)} de la meta).`});
+  if(sel.filter(m=>m!==PARCIAL.mes).length>=2) items.push({a:'var(--clay)',t:'Variación del periodo',c:`De ${MES_S[sel[0]-1]} a ${MES_S[sel[sel.length-1]-1]} la venta ${crec>=0?'creció':'cayó'} <b>${pct(Math.abs(crec))}</b>.`});
+  document.getElementById('insights').innerHTML=items.map(i=>`<div class="ins" style="--a:${i.a}"><div class="it">${i.t}</div><div class="ic">${i.c}</div></div>`).join('');
+}
+
+/* ===== Tabla ===== */
+function updateTable(){
+  let rows=rowsSel();
+  if(searchTerm) rows=rows.filter(r=>r.customer.toLowerCase().includes(searchTerm)||(r.invoice||'').toLowerCase().includes(searchTerm));
+  rows=[...rows].sort((a,b)=>{let x=a[sortKey],y=b[sortKey];
+    if(sortKey==='amount'){x=+x;y=+y;}else{x=(''+x).toLowerCase();y=(''+y).toLowerCase();}
+    return x<y?(sortDir==='asc'?-1:1):x>y?(sortDir==='asc'?1:-1):0;});
+  const tb=document.getElementById('tbody'),tbl=document.getElementById('tbl'),em=document.getElementById('emptyMsg');
+  tb.innerHTML='';
+  if(!rows.length){tbl.style.display='none';em.style.display='block';}
+  else{tbl.style.display='';em.style.display='none';
+    const f=document.createDocumentFragment();
+    rows.forEach(r=>{const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${r.date}</td><td>${r.customer}</td><td class="amount">${money2(r.amount)}</td><td>${r.invoice||'—'}</td>`;
+      f.appendChild(tr);});
+    tb.appendChild(f);}
+  document.getElementById('rowCount').textContent=rows.length+(rows.length===1?' transacción':' transacciones');
+  document.getElementById('tblScope').textContent=selArr().map(m=>MES_S[m-1]).join(', ');
+  document.querySelectorAll('[data-arrow]').forEach(el=>el.textContent=el.dataset.arrow===sortKey?(sortDir==='asc'?'▲':'▼'):'');
+}
+
+/* ===== Render: panel general (responde al selector) ===== */
+function renderGeneral(){
+  renderMonthBtns();
+  const rows=rowsSel();
+  document.getElementById('scopeLbl').textContent=rows.length+' transacciones · '+money(rows.reduce((s,r)=>s+r.amount,0));
+  updateKPIs(rows); updateMetas(rows);
+  chartTrend(rows); chartPart(rows); chartTop(rows);
+  updateHeatmap();
+  updateInsights(rows); updateTable();
+}
+/* ===== Render: secciones fijas (no dependen del selector) ===== */
+function renderFixed(){ updateHero(); updateProj(); chartMeta(); fillMonthSelect(); updateMonthDetail(); }
+
+/* ===== Eventos ===== */
+document.getElementById('search').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();updateTable();});
+document.querySelectorAll('thead th[data-key]').forEach(th=>th.addEventListener('click',()=>{
+  const k=th.dataset.key;
+  if(sortKey===k)sortDir=sortDir==='asc'?'desc':'asc';else{sortKey=k;sortDir=k==='amount'?'desc':'asc';}
+  updateTable();
+}));
+
+
+
+/* ================= PROGRESO POR CLIENTE ================= */
+const _norm = s => (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+function ftMatch(name){
+  const n=_norm(name); let best=null;
+  (FT.clientes||[]).forEach(c=>{
+    const m=_norm(c.cliente); const k=Math.min(n.length,m.length,14);
+    if(k>=6 && (n.slice(0,k)===m.slice(0,k))) best=c;
+  });
+  return best;
+}
+function fillCliProg(){
+  const byC={}; salesData.forEach(r=>byC[r.customer]=(byC[r.customer]||0)+r.amount);
+  const ordered=Object.entries(byC).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+  const sel=document.getElementById('cliProgSel');
+  sel.innerHTML='<option value="">— elige un cliente —</option>'+ordered.map(c=>`<option value="${c.replace(/"/g,'&quot;')}">${c}</option>`).join('');
+  sel.onchange=()=>renderCliProg(sel.value);
+  document.getElementById('cliProgHint').textContent=ordered.length+' clientes en el periodo';
+}
+function renderCliProg(name){
+  const body=document.getElementById('cliProgBody');
+  if(!name){ body.innerHTML='<div class="cp-empty">Selecciona un cliente para ver su evolución mensual, la comparativa con meses anteriores y un plan de acción sugerido.</div>'; return; }
+  const rows=salesData.filter(r=>r.customer===name);
+  const maxM=Math.max(...salesData.map(r=>monthNum(r.date)));
+  const mon={}, cnt={}; for(let m=1;m<=maxM;m++){mon[m]=0;cnt[m]=0;}
+  rows.forEach(r=>{const m=monthNum(r.date);mon[m]+=r.amount;cnt[m]++;});
+  const total=rows.reduce((s,r)=>s+r.amount,0), count=rows.length, avg=count?total/count:0;
+  const gAvg=realTotal()/salesData.length;
+  const activeMonths=[]; for(let m=1;m<=maxM;m++) if(mon[m]>0) activeMonths.push(m);
+  const lastM=activeMonths.length?activeMonths[activeMonths.length-1]:null;
+  const bestM=activeMonths.reduce((a,m)=>mon[m]>mon[a]?m:a,activeMonths[0]||1);
+  const prevActive=activeMonths.length>=2?activeMonths[activeMonths.length-2]:null;
+  const momPct=(prevActive!=null&&mon[prevActive]>0)?(mon[lastM]-mon[prevActive])/mon[prevActive]:null;
+  const closed=activeMonths.filter(m=>m!==PARCIAL.mes);
+  let trend=0;
+  if(closed.length>=2){
+    const h=Math.ceil(closed.length/2);
+    const first=closed.slice(0,h), second=closed.slice(h);
+    const av=arr=>arr.length?arr.reduce((s,m)=>s+mon[m],0)/arr.length:0;
+    trend=av(second)-av(first);
+  }
+  const missing=[]; for(let m=1;m<=maxM;m++) if(m!==PARCIAL.mes && mon[m]===0) missing.push(m);
+  const boughtJul=mon[PARCIAL.mes]>0;
+  const mx=Math.max(...Object.values(mon),1);
+  const ft=ftMatch(name);
+
+  let bars='';
+  for(let m=1;m<=maxM;m++){
+    const v=mon[m], hh=v>0?Math.max(v/mx*100,3):0, cur=m===PARCIAL.mes;
+    const cls=v>0?(cur?'cb cur':'cb'):'cb zero';
+    bars+=`<div class="${cls}"><div class="bv">${v>0?fmtK(v):''}</div><div class="bwrap"><div class="bar" style="height:${hh}%" title="${MES_L[m-1]}: ${money2(v)} · ${cnt[m]} fact."></div></div><div class="bl">${MES_S[m-1]}${cur?'*':''}</div></div>`;
+  }
+
+  let momHtml='';
+  if(momPct!=null){const cls=momPct>0.02?'up':momPct<-0.02?'down':'flat';const ar=momPct>0.02?'▲':momPct<-0.02?'▼':'▬';
+    momHtml=`<span class="mom ${cls}">${ar} ${pct(Math.abs(momPct))}</span> vs ${MES_S[prevActive-1]} (${money(mon[prevActive])} → ${money(mon[lastM])})`;
+  } else momHtml='Sin mes previo comparable.';
+
+  let estado, eCol, eIco;
+  if(lastM===null){estado='Sin ventas';eCol='gray';eIco='—';}
+  else if(!boughtJul && missing.includes(maxM-1)){estado='En riesgo';eCol='red';eIco='🔴';}
+  else if(trend>0 || (momPct!=null&&momPct>0.05)){estado='En crecimiento';eCol='green';eIco='📈';}
+  else if(trend<0 || (momPct!=null&&momPct<-0.05)){estado='A la baja';eCol='yellow';eIco='📉';}
+  else{estado='Estable';eCol='gray';eIco='➡️';}
+  const tagBg={green:'var(--green-bg)',yellow:'var(--yellow-bg)',red:'var(--red-bg)',gray:'var(--bg-soft)'}[eCol];
+  const tagCol={green:'var(--pos)',yellow:'var(--warn)',red:'var(--neg)',gray:'var(--ink-2)'}[eCol];
+
+  const plan=[];
+  if(estado==='En riesgo'){
+    plan.push({i:'🔴',t:'Reactivar contacto ya',c:`Sin compras en ${MES_S[maxM-2]}${boughtJul?'':' ni en '+MES_S[maxM-1]}. Llama esta semana para entender la pausa y ofrecer disponibilidad inmediata.`});
+  } else if(boughtJul){
+    plan.push({i:'✅',t:'Cliente activo',c:`Compró en julio (${money(mon[PARCIAL.mes])}). Mantén el seguimiento y confirma su próxima orden antes de fin de mes.`});
+  } else {
+    plan.push({i:'📆',t:'Buscar recompra',c:`Su última compra fue en ${MES_L[lastM-1]}. Aún no compra en julio — un contacto proactivo puede cerrar el mes.`});
+  }
+  if(trend>0||(momPct!=null&&momPct>0.05)){
+    plan.push({i:'📈',t:'Capitalizar el crecimiento',c:`Viene al alza. Es momento de subir el ticket: propón equipos complementarios o mayor volumen mientras la relación está caliente.`});
+  } else if(trend<0||(momPct!=null&&momPct<-0.05)){
+    plan.push({i:'📉',t:'Frenar la caída',c:`La compra viene bajando frente a meses previos. Revisa precio, tiempos de entrega o competencia y ofrece un incentivo para recuperar volumen.`});
+  }
+  if(avg>=gAvg*1.15){
+    plan.push({i:'⭐',t:'Cliente de alto valor',c:`Ticket promedio de ${money(avg)}, por encima del general (${money(gAvg)}). Priorízalo en atención y condiciones preferentes.`});
+  } else if(avg>0 && avg<gAvg*0.7){
+    plan.push({i:'🎯',t:'Elevar el ticket',c:`Ticket promedio de ${money(avg)}, bajo el general (${money(gAvg)}). Empaqueta productos o sugiere upgrades para subir el valor por factura.`});
+  }
+  if(ft){
+    if(ft.dias!=null && ft.dias>35) plan.push({i:'⏳',t:'Recompra vencida (dato FT)',c:`Lleva ${ft.dias} días sin comprar según el inventario FT; su ciclo típico ya se cumplió. Buen momento para reordenar.`});
+    if(ft.cats && !/refrig/i.test(ft.cats)) plan.push({i:'🧊',t:'Venta cruzada de refrigeración',c:`En el segmento FT compra cocción pero poca/nula refrigeración. Ofrece mesas de preparación (DRSP) o refrigeradores.`});
+  }
+  if(plan.length<3){
+    plan.push({i:'🤝',t:'Fidelización',c:`Aporta ${pct(total/realTotal())} de la venta total del periodo. Mantén cercanía y anticipa sus necesidades de temporada.`});
+  }
+
+  body.innerHTML=`
+  <div class="cp-grid">
+    <div class="cp-card">
+      <h3>${name} <span class="cp-tag" style="background:${tagBg};color:${tagCol}">${eIco} ${estado}</span></h3>
+      <div class="csub">Evolución mensual 2026 ${ft?'· '+ft.ubic:''} &nbsp;·&nbsp; ${momHtml}</div>
+      <div class="cp-kpis">
+        <div class="cp-k"><div class="l">Total periodo</div><div class="v num">${money(total)}</div></div>
+        <div class="cp-k"><div class="l">Facturas</div><div class="v num">${count}</div></div>
+        <div class="cp-k"><div class="l">Ticket prom.</div><div class="v num">${money(avg)}</div></div>
+      </div>
+      <div class="cp-bars">${bars}</div>
+      <div class="hint" style="margin-top:8px">Mejor mes: <b>${MES_L[bestM-1]}</b> (${money(mon[bestM])}) &nbsp;·&nbsp; * julio en curso</div>
+    </div>
+    <div class="cp-card">
+      <h3>Plan de acción</h3>
+      <div class="csub">Sugerencias automáticas según su comportamiento</div>
+      ${plan.map(p=>`<div class="ap-item"><div class="ico">${p.i}</div><div><div class="apt">${p.t}</div><div class="apc">${p.c}</div></div></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ================= INVENTARIO FT ================= */
+const FT = {"resumen": {"clientesFT": 21, "u2025": 994, "u2026H1": 1336, "forecastJulDic": 1038, "unidadesComprar": 516, "unidadesTotales": 2454}, "clientes": [{"n": 1, "cliente": "JR's Food Trailers Sales & Repairs, Inc.", "ubic": "Midland, TX", "u25": 205, "u26": 197, "ordenes": 14, "prods": 31, "cats": "Cooking, Cooking Parts, Refrigeration", "ultima": "2026-06-15", "dias": 32}, {"n": 2, "cliente": "MVA Restaurant Equipment – San Antonio", "ubic": "San Antonio, TX", "u25": 231, "u26": 115, "ordenes": 76, "prods": 49, "cats": "Cooking, Refrigeration", "ultima": "2026-06-24", "dias": 23}, {"n": 3, "cliente": "Think Big Trailers", "ubic": "San Antonio, TX", "u25": 125, "u26": 139, "ordenes": 53, "prods": 38, "cats": "Cooking, Refrigeration", "ultima": "2026-06-24", "dias": 23}, {"n": 4, "cliente": "Titan Food Trailers, LLC", "ubic": "Houston, TX", "u25": 50, "u26": 184, "ordenes": 76, "prods": 30, "cats": "Cooking, Cooking Parts, Refrigeration, Refrigeration Parts", "ultima": "2026-06-25", "dias": 22}, {"n": 5, "cliente": "Texas Built Food Trailers, Inc.", "ubic": "Belton, TX", "u25": 110, "u26": 78, "ordenes": 39, "prods": 31, "cats": "Cooking, Refrigeration", "ultima": "2026-06-22", "dias": 25}, {"n": 6, "cliente": "MVA Restaurant Equipment – Dallas", "ubic": "Dallas, TX", "u25": 18, "u26": 196, "ordenes": 52, "prods": 37, "cats": "Cooking, Cooking Parts, Refrigeration", "ultima": "2026-06-17", "dias": 30}, {"n": 7, "cliente": "Trailer Builder / Utility Trailer, LLC", "ubic": "Justin, TX", "u25": 91, "u26": 66, "ordenes": 36, "prods": 35, "cats": "Cooking, Cooking Parts, Refrigeration", "ultima": "2026-06-09", "dias": 38}, {"n": 8, "cliente": "Mobile Kitchen Innovations, LLC", "ubic": "Bryan, TX", "u25": 75, "u26": 19, "ordenes": 32, "prods": 27, "cats": "Cooking, Refrigeration", "ultima": "2026-12-16", "dias": -152}, {"n": 9, "cliente": "Remux Food Trailers, LLC", "ubic": "San Antonio, TX", "u25": 8, "u26": 78, "ordenes": 14, "prods": 18, "cats": "Cooking, Cooking Parts, Refrigeration, Refrigeration Parts", "ultima": "2026-06-18", "dias": 29}, {"n": 10, "cliente": "ABA Manufacturing, LLC (Rancho Trailers)", "ubic": "Houston, TX", "u25": 5, "u26": 85, "ordenes": 23, "prods": 27, "cats": "Cooking, Refrigeration", "ultima": "2026-06-29", "dias": 18}, {"n": 11, "cliente": "Food Trailer Pros, LLC", "ubic": "Ennis, TX", "u25": 7, "u26": 54, "ordenes": 10, "prods": 23, "cats": "Cooking, Refrigeration", "ultima": "2026-06-02", "dias": 45}, {"n": 12, "cliente": "ATX Food Truck Builder, LLC", "ubic": "Georgetown, TX", "u25": 37, "u26": 10, "ordenes": 16, "prods": 28, "cats": "Cooking, Refrigeration", "ultima": "2026-06-02", "dias": 45}, {"n": 13, "cliente": "Big Ticket Sales", "ubic": "San Antonio, TX", "u25": 4, "u26": 42, "ordenes": 14, "prods": 20, "cats": "Cooking, Refrigeration", "ultima": "2026-06-22", "dias": 25}, {"n": 14, "cliente": "Birriería El Conejo", "ubic": "Dallas, TX", "u25": 20, "u26": 8, "ordenes": 5, "prods": 10, "cats": "Cooking, Refrigeration", "ultima": "2026-06-25", "dias": 22}, {"n": 15, "cliente": "Artisan Metals", "ubic": "Phoenix, AZ", "u25": 7, "u26": 16, "ordenes": 6, "prods": 15, "cats": "Cooking, Refrigeration", "ultima": "2026-06-17", "dias": 30}, {"n": 16, "cliente": "Alvarez Legacy Ventures, Inc.", "ubic": "San Antonio, TX", "u25": 0, "u26": 15, "ordenes": 3, "prods": 10, "cats": "Cooking, Refrigeration", "ultima": "2026-06-26", "dias": 21}, {"n": 17, "cliente": "Custom Food Trailers, LLC", "ubic": "Houston, TX", "u25": 0, "u26": 11, "ordenes": 3, "prods": 9, "cats": "Cooking, Refrigeration", "ultima": "2026-06-04", "dias": 43}, {"n": 18, "cliente": "Lopez Food Truck, LLC", "ubic": "Pasadena, TX", "u25": 0, "u26": 11, "ordenes": 5, "prods": 8, "cats": "Cooking, Refrigeration", "ultima": "2026-06-18", "dias": 29}, {"n": 19, "cliente": "Premier Food Trailers, LLC", "ubic": "San Antonio, TX", "u25": 0, "u26": 10, "ordenes": 2, "prods": 8, "cats": "Cooking, Refrigeration", "ultima": "2026-05-28", "dias": 50}, {"n": 20, "cliente": "Lunch Box Food Trailers", "ubic": "San Antonio, TX", "u25": 1, "u26": 2, "ordenes": 2, "prods": 3, "cats": "Cooking, Refrigeration", "ultima": "2026-03-19", "dias": 120}, {"n": 21, "cliente": "Mariscos Los Mochis", "ubic": "Dallas, TX", "u25": 0, "u26": 0, "ordenes": 0, "prods": 0, "cats": "", "ultima": "—", "dias": null}], "productos": [{"cod": "GFR-321-09 (DRF40-LP)", "desc": "40 lbs. Three tube gas fryer. - Propane Gas", "cat": "Cooking", "u25": 214, "u26": 277, "clientes": 17, "ordenes": 263}, {"cod": "GPPL-03-00 (DRGM36-LP)", "desc": "36\" Griddle manual 1/2\" plate - Propane", "cat": "Cooking", "u25": 121, "u26": 140, "clientes": 16, "ordenes": 176}, {"cod": "GPPA-200-V (DRHP12-LP)", "desc": "12\" Hotplate 2 burners - Propane", "cat": "Cooking", "u25": 101, "u26": 90, "clientes": 14, "ordenes": 132}, {"cod": "DR23R (DR29R)", "desc": "23 ft3 Bottom mountedsingle solid steel doorrefrigerator", "cat": "Refrigeration", "u25": 42, "u26": 55, "clientes": 14, "ordenes": 65}, {"cod": "DR19R", "desc": "19 ft3 Economic Reach-In refrigerator", "cat": "Refrigeration", "u25": 34, "u26": 52, "clientes": 13, "ordenes": 54}, {"cod": "DRSP27-8", "desc": "27\" Sandwich or salad prep table with 8 pans", "cat": "Refrigeration", "u25": 58, "u26": 42, "clientes": 15, "ordenes": 75}, {"cod": "GPPL-02-00 (DRGM24-LP)", "desc": "24\" Griddle manual 1/2\" plate - Propane", "cat": "Cooking", "u25": 20, "u26": 37, "clientes": 13, "ordenes": 54}, {"cod": "DR23F (DR29F)", "desc": "23 ft3 Bottom mounted single solid steel door freezer", "cat": "Refrigeration", "u25": 21, "u26": 35, "clientes": 11, "ordenes": 37}, {"cod": "XB27R (DR23R)", "desc": "23 ft3 Bottom mountedsingle solid steel doorrefrigerator", "cat": "Refrigeration", "u25": 0, "u26": 34, "clientes": 9, "ordenes": 27}, {"cod": "DRSP27-12M", "desc": "27\" Sandwich or salad prep table with 12 pans Mega Top", "cat": "Refrigeration", "u25": 29, "u26": 32, "clientes": 11, "ordenes": 53}, {"cod": "GPPA-400-V (DRHP24-LP)", "desc": "24\" Hotplate 4 burners - Propane", "cat": "Cooking", "u25": 23, "u26": 31, "clientes": 12, "ordenes": 51}, {"cod": "GPAS-02-00 (DRCBR24-LP)", "desc": "24\" Charbroiler with two burners - Propane", "cat": "Cooking", "u25": 26, "u26": 30, "clientes": 14, "ordenes": 53}], "forecast": [{"cod": "GFR-321-09", "modelo": "FREIDOR A GAS DE 21 LITROS RS DRAGO", "cat": "Cocción", "tier": "Top", "promReal": 52.3, "forecastMens": 51, "totalJulDic": 306, "invActual": 57, "faltante": 249, "comprar": "Sí"}, {"cod": "GPPL-03-00", "modelo": "PLANCHA DE 3FT SILVER", "cat": "Cocción", "tier": "Top", "promReal": 25.3, "forecastMens": 25, "totalJulDic": 150, "invActual": 62, "faltante": 88, "comprar": "Sí"}, {"cod": "GPPA-200-V", "modelo": "PARRILLA DE 2 QUEMADORES CON PATAS", "cat": "Cocción", "tier": "Top", "promReal": 15.7, "forecastMens": 19, "totalJulDic": 114, "invActual": 29, "faltante": 85, "comprar": "Sí"}, {"cod": "DRSP27-8", "modelo": "MESA DE PREPARACIÓN 27\" CON 8 INSERTOS", "cat": "Refrig.", "tier": "Top", "promReal": 8.2, "forecastMens": 10, "totalJulDic": 60, "invActual": 107, "faltante": 0, "comprar": "No"}, {"cod": "DR23R", "modelo": "REFRIGERADOR 1 PUERTA SÓLIDA 23 PIES³", "cat": "Refrig.", "tier": "Top", "promReal": 9.8, "forecastMens": 9, "totalJulDic": 54, "invActual": 63, "faltante": 0, "comprar": "No"}, {"cod": "DR19R", "modelo": "REFRIGERADOR REACH-IN ECONÓMICO 19 PIES³", "cat": "Refrig.", "tier": "Top", "promReal": 9.8, "forecastMens": 9, "totalJulDic": 54, "invActual": 97, "faltante": 0, "comprar": "No"}, {"cod": "DRSP27-12M", "modelo": "MESA DE PREPARACIÓN 27\" 12 INSERTOS MEGA TOP", "cat": "Refrig.", "tier": "Top", "promReal": 5.5, "forecastMens": 6, "totalJulDic": 36, "invActual": 28, "faltante": 8, "comprar": "Sí"}, {"cod": "GPAS-02-00", "modelo": "ASADOR DE 2FT SILVER RADIANTES DE INOX", "cat": "Cocción", "tier": "Top", "promReal": 5.2, "forecastMens": 6, "totalJulDic": 36, "invActual": 28, "faltante": 8, "comprar": "Sí"}, {"cod": "GPPL-02-00", "modelo": "PLANCHA DE 2FT SILVER", "cat": "Cocción", "tier": "Top", "promReal": 6.7, "forecastMens": 6, "totalJulDic": 36, "invActual": 12, "faltante": 24, "comprar": "Sí"}, {"cod": "GPPA-400-V", "modelo": "PARRILLA DE 4 QUEMADORES CON PATAS", "cat": "Cocción", "tier": "Top", "promReal": 5.2, "forecastMens": 6, "totalJulDic": 36, "invActual": 17, "faltante": 19, "comprar": "Sí"}, {"cod": "DR23F", "modelo": "CONGELADOR 1 PUERTA SÓLIDA 23 PIES³", "cat": "Refrig.", "tier": "Top", "promReal": 6.5, "forecastMens": 6, "totalJulDic": 36, "invActual": 58, "faltante": 0, "comprar": "No"}, {"cod": "GPPL-04-00", "modelo": "PLANCHA DE 4FT SILVER", "cat": "Cocción", "tier": "Top", "promReal": 5.2, "forecastMens": 5, "totalJulDic": 30, "invActual": 10, "faltante": 20, "comprar": "Sí"}, {"cod": "GES-040-010", "modelo": "ESTUFA CON 4 QUEMADORES, HORNO Y REPISA", "cat": "Cocción", "tier": "Top", "promReal": 5.3, "forecastMens": 5, "totalJulDic": 30, "invActual": 15, "faltante": 15, "comprar": "Sí"}, {"cod": "DR19F", "modelo": "CONGELADOR REACH-IN ECONÓMICO 19 PIES³", "cat": "Refrig.", "tier": "Top", "promReal": 5.3, "forecastMens": 5, "totalJulDic": 30, "invActual": 58, "faltante": 0, "comprar": "No"}, {"cod": "DRSP48-12", "modelo": "MESA DE PREPARACIÓN 48\" CON 12 INSERTOS", "cat": "Refrig.", "tier": "Top", "promReal": 5.7, "forecastMens": 5, "totalJulDic": 30, "invActual": 33, "faltante": 0, "comprar": "No"}], "aceleracion": [{"cliente": "ABA Manufacturing, LLC (Rancho Trailers)", "u25": 5, "u26": 85, "runrate": 170, "crec": "3300%"}, {"cliente": "MVA Restaurant Equipment – Dallas", "u25": 18, "u26": 196, "runrate": 392, "crec": "2078%"}, {"cliente": "Remux Food Trailers, LLC", "u25": 8, "u26": 78, "runrate": 156, "crec": "1850%"}, {"cliente": "Food Trailer Pros, LLC", "u25": 7, "u26": 54, "runrate": 108, "crec": "1443%"}, {"cliente": "Titan Food Trailers, LLC", "u25": 50, "u26": 184, "runrate": 368, "crec": "636%"}, {"cliente": "Artisan Metals", "u25": 7, "u26": 16, "runrate": 32, "crec": "357%"}, {"cliente": "Think Big Trailers", "u25": 125, "u26": 139, "runrate": 278, "crec": "122%"}, {"cliente": "JR's Food Trailers Sales & Repairs, Inc.", "u25": 205, "u26": 197, "runrate": 394, "crec": "92%"}, {"cliente": "Trailer Builder / Utility Trailer, LLC", "u25": 91, "u26": 66, "runrate": 132, "crec": "45%"}, {"cliente": "Texas Built Food Trailers, Inc.", "u25": 110, "u26": 78, "runrate": 156, "crec": "42%"}], "inventario": [{"cod": "GFR-321-09 (DRF40-LP)", "desc": "40 lbs. Three tube gas fryer. - Propane Gas", "cat": "Cooking", "u25": 214, "u26": 277, "invActual": 57, "prom26": 46.2, "cobertura": 1.2, "riesgo": "Reponer"}, {"cod": "GPPL-03-00 (DRGM36-LP)", "desc": "36\" Griddle manual 1/2\" plate - Propane", "cat": "Cooking", "u25": 121, "u26": 140, "invActual": 62, "prom26": 23.3, "cobertura": 2.7, "riesgo": "OK"}, {"cod": "GPPA-200-V (DRHP12-LP)", "desc": "12\" Hotplate 2 burners - Propane", "cat": "Cooking", "u25": 101, "u26": 90, "invActual": 29, "prom26": 15.0, "cobertura": 1.9, "riesgo": "Reponer"}, {"cod": "DRSP27-8", "desc": "27\" Sandwich or salad prep table with 8 pans", "cat": "Refrigeration", "u25": 58, "u26": 42, "invActual": 107, "prom26": 7.0, "cobertura": 15.3, "riesgo": "Sobre-inventario"}, {"cod": "DR23R (DR29R)", "desc": "23 ft3 Bottom mountedsingle solid steel doorrefrigerator", "cat": "Refrigeration", "u25": 42, "u26": 55, "invActual": 63, "prom26": 9.2, "cobertura": 6.9, "riesgo": "OK"}, {"cod": "DR19R", "desc": "19 ft3 Economic Reach-In refrigerator", "cat": "Refrigeration", "u25": 34, "u26": 52, "invActual": 97, "prom26": 8.7, "cobertura": 11.2, "riesgo": "OK"}, {"cod": "GPAS-02-00 (DRCBR24-LP)", "desc": "24\" Charbroiler with two burners - Propane", "cat": "Cooking", "u25": 26, "u26": 30, "invActual": 28, "prom26": 5.0, "cobertura": 5.6, "riesgo": "OK"}, {"cod": "DRSP27-12M", "desc": "27\" Sandwich or salad prep table with 12 pans Mega Top", "cat": "Refrigeration", "u25": 29, "u26": 32, "invActual": 28, "prom26": 5.3, "cobertura": 5.2, "riesgo": "OK"}, {"cod": "GPPA-400-V (DRHP24-LP)", "desc": "24\" Hotplate 4 burners - Propane", "cat": "Cooking", "u25": 23, "u26": 31, "invActual": 17, "prom26": 5.2, "cobertura": 3.3, "riesgo": "OK"}, {"cod": "GPPL-02-00 (DRGM24-LP)", "desc": "24\" Griddle manual 1/2\" plate - Propane", "cat": "Cooking", "u25": 20, "u26": 37, "invActual": 12, "prom26": 6.2, "cobertura": 1.9, "riesgo": "Reponer"}, {"cod": "DR23F (DR29F)", "desc": "23 ft3 Bottom mounted single solid steel door freezer", "cat": "Refrigeration", "u25": 21, "u26": 35, "invActual": 58, "prom26": 5.8, "cobertura": 9.9, "riesgo": "OK"}, {"cod": "GPPL-04-00 (DRGM48-LP)", "desc": "48\" Griddle manual 1/2\" plate - Propane", "cat": "Cooking", "u25": 26, "u26": 30, "invActual": 10, "prom26": 5.0, "cobertura": 2.0, "riesgo": "OK"}, {"cod": "GES-040-010 (DRR24-4B-LP)", "desc": "Range 4 burner 18\" oven 24\" wide - Propane", "cat": "Cooking", "u25": 27, "u26": 26, "invActual": 15, "prom26": 4.3, "cobertura": 3.5, "riesgo": "OK"}, {"cod": "DR19F", "desc": "19 ft3 Economic Reach-In freezer", "cat": "Refrigeration", "u25": 26, "u26": 28, "invActual": 58, "prom26": 4.7, "cobertura": 12.4, "riesgo": "Sobre-inventario"}, {"cod": "DRSP48-12", "desc": "48\" Sandwich or salad prep table with 12 pans", "cat": "Refrigeration", "u25": 18, "u26": 22, "invActual": 33, "prom26": 3.7, "cobertura": 9.0, "riesgo": "OK"}, {"cod": "GNPA-200-V (DRHP12-NG)", "desc": "12\" Hotplate 2 burners - Natural Gas", "cat": "Cooking", "u25": 23, "u26": 14, "invActual": 67, "prom26": 2.3, "cobertura": 28.7, "riesgo": "Sobre-inventario"}, {"cod": "XB27R (DR23R)", "desc": "23 ft3 Bottom mountedsingle solid steel doorrefrigerator", "cat": "Refrigeration", "u25": 0, "u26": 34, "invActual": null, "prom26": 5.7, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "SCL1-E-HC (DRSP27-8)", "desc": "27\" Sandwich or salad prep table with 8 pans", "cat": "Refrigeration", "u25": 0, "u26": 30, "invActual": null, "prom26": 5.0, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "DR47R (DR54R)", "desc": "47 ft3 Bottom mounteddouble solid steel doorrefrigerator", "cat": "Refrigeration", "u25": 8, "u26": 19, "invActual": 29, "prom26": 3.2, "cobertura": 9.2, "riesgo": "OK"}, {"cod": "GPFO-01-LH (DRSPR1LP)", "desc": "Stock Pot Range - 1 burner propane gas", "cat": "Cooking", "u25": 12, "u26": 15, "invActual": 19, "prom26": 2.5, "cobertura": 7.6, "riesgo": "OK"}, {"cod": "DRUC48F", "desc": "48\" Undercounter freezer with two solid steel doors", "cat": "Refrigeration", "u25": 9, "u26": 15, "invActual": 5, "prom26": 2.5, "cobertura": 2.0, "riesgo": "OK"}, {"cod": "DR14MGR (DR25MGR)", "desc": "14 ft3 Refrigerator merchandiser with one hinged glass door", "cat": "Refrigeration", "u25": 11, "u26": 7, "invActual": 0, "prom26": 1.2, "cobertura": 0.0, "riesgo": "Agotado"}, {"cod": "GPPL-03-01 (DRGM36X-LP)", "desc": "36\" Griddle manual 3/4\" plate - Propane", "cat": "Cooking", "u25": 9, "u26": 11, "invActual": 6, "prom26": 1.8, "cobertura": 3.3, "riesgo": "OK"}, {"cod": "GFR-321-04 (DRF40-NG)", "desc": "40 lbs. Three tube gas fryer - Natural Gas", "cat": "Cooking", "u25": 0, "u26": 19, "invActual": 43, "prom26": 3.2, "cobertura": 13.6, "riesgo": "Sobre-inventario"}, {"cod": "XB27F (DR23F)", "desc": "23 ft3 Bottom mounted single solid steel door freezer", "cat": "Refrigeration", "u25": 0, "u26": 18, "invActual": null, "prom26": 3.0, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "DRSP48-18M", "desc": "48\" Sandwich or salad prep table with 18 pans Mega Top", "cat": "Refrigeration", "u25": 5, "u26": 13, "invActual": 15, "prom26": 2.2, "cobertura": 6.9, "riesgo": "OK"}, {"cod": "GES-060-010 (DRR36-6B-LP)", "desc": "Range 6 burner standard oven 36\" wide - Propane", "cat": "Cooking", "u25": 8, "u26": 6, "invActual": 14, "prom26": 1.0, "cobertura": 14.0, "riesgo": "Sobre-inventario"}, {"cod": "SCLM1 (DRSP27-12M)", "desc": "27\" Sandwich or salad prep table with 12 pans Mega Top", "cat": "Refrigeration", "u25": 0, "u26": 15, "invActual": null, "prom26": 2.5, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "BD-2624 (DRES3024)", "desc": "2' Equipment Stand", "cat": "Cooking Parts", "u25": 10, "u26": 14, "invActual": 12, "prom26": 2.3, "cobertura": 5.1, "riesgo": "OK"}, {"cod": "BD-2636 (DRES3036)", "desc": "3' Equipment Stand", "cat": "Cooking", "u25": 14, "u26": 7, "invActual": 19, "prom26": 1.2, "cobertura": 16.3, "riesgo": "Sobre-inventario"}, {"cod": "DRCB48", "desc": "48\" Refrigerated chef base", "cat": "Refrigeration", "u25": 4, "u26": 9, "invActual": 6, "prom26": 1.5, "cobertura": 4.0, "riesgo": "OK"}, {"cod": "DR47F (DR54F)", "desc": "47 ft3 Bottom mounteddouble solid steel door freezer", "cat": "Refrigeration", "u25": 3, "u26": 8, "invActual": 18, "prom26": 1.3, "cobertura": 13.5, "riesgo": "Sobre-inventario"}, {"cod": "DRUC48R", "desc": "48\" Undercounter refrigerator with two solid steel doors", "cat": "Refrigeration", "u25": 7, "u26": 5, "invActual": 56, "prom26": 0.8, "cobertura": 67.2, "riesgo": "Sobre-inventario"}, {"cod": "GPAS-03-00 (DRCBR36-LP)", "desc": "36\" Charbroiler with three burners - Propane", "cat": "Cooking", "u25": 8, "u26": 3, "invActual": 10, "prom26": 0.5, "cobertura": 20.0, "riesgo": "Sobre-inventario"}, {"cod": "DRUC27F", "desc": "27\" Undercounter freezer with one solid steel door", "cat": "Refrigeration", "u25": 3, "u26": 7, "invActual": 10, "prom26": 1.2, "cobertura": 8.6, "riesgo": "OK"}, {"cod": "BD-2624 (DRES3024)", "desc": "2' Equipment Stand", "cat": "Cooking", "u25": 10, "u26": 14, "invActual": 12, "prom26": 2.3, "cobertura": 5.1, "riesgo": "OK"}, {"cod": "DR23RG (DR29RG)", "desc": "23 ft3 Bottom mounted single glass door refrigerator", "cat": "Refrigeration", "u25": 8, "u26": 2, "invActual": 9, "prom26": 0.3, "cobertura": 27.0, "riesgo": "Sobre-inventario"}, {"cod": "CO-1799-01", "desc": "Copreci Orifice Paso #52 (diameter 1.6 mm)", "cat": "Cooking Parts", "u25": 0, "u26": 10, "invActual": null, "prom26": 1.7, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "BD-2648 (DRES3048)", "desc": "4' Equipment Stand", "cat": "Cooking Parts", "u25": 5, "u26": 9, "invActual": 20, "prom26": 1.5, "cobertura": 13.3, "riesgo": "Sobre-inventario"}, {"cod": "DRUC27R", "desc": "27\" Undercounter refrigerator with one solid steel door", "cat": "Refrigeration", "u25": 4, "u26": 5, "invActual": 22, "prom26": 0.8, "cobertura": 26.4, "riesgo": "Sobre-inventario"}, {"cod": "DR9MGR (DR21MGR)", "desc": "9 ft3 Refrigerator merchandiser with one hinged glass door", "cat": "Refrigeration", "u25": 0, "u26": 9, "invActual": 0, "prom26": 1.5, "cobertura": 0.0, "riesgo": "Agotado"}, {"cod": "DRCB36", "desc": "36\" Refrigerated chef base", "cat": "Refrigeration", "u25": 1, "u26": 8, "invActual": 4, "prom26": 1.3, "cobertura": 3.0, "riesgo": "OK"}, {"cod": "DR13MGR", "desc": "13 ft3 Refrigerator merchandiser with one hinged glass door", "cat": "Refrigeration", "u25": 2, "u26": 6, "invActual": 3, "prom26": 1.0, "cobertura": 3.0, "riesgo": "OK"}, {"cod": "DRSP36-10", "desc": "36\" Sandwich or salad prep table with 10 pans", "cat": "Refrigeration", "u25": 0, "u26": 8, "invActual": 16, "prom26": 1.3, "cobertura": 12.0, "riesgo": "OK"}, {"cod": "FU-2030", "desc": "1/4' Grill Base- (for broilers 24\"-48\")", "cat": "Cooking Parts", "u25": 0, "u26": 8, "invActual": null, "prom26": 1.3, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "GPPA-600-V (DRHP36-LP)", "desc": "36\" Hotplate 6 burners - Propane", "cat": "Cooking", "u25": 3, "u26": 4, "invActual": 30, "prom26": 0.7, "cobertura": 45.0, "riesgo": "Sobre-inventario"}, {"cod": "DR23MGR (DR28MGR)", "desc": "23 ft3 Refrigerator merchandiser with one hinged glass door", "cat": "Refrigeration", "u25": 1, "u26": 6, "invActual": 9, "prom26": 1.0, "cobertura": 9.0, "riesgo": "OK"}, {"cod": "BD-2636 (DRES3036)", "desc": "3' Equipment Stand", "cat": "Cooking Parts", "u25": 14, "u26": 7, "invActual": 19, "prom26": 1.2, "cobertura": 16.3, "riesgo": "Sobre-inventario"}, {"cod": "GNPL-04-00 (DRGM48-NG)", "desc": "48\" Griddle manual 1/2\" plate - Natural Gas", "cat": "Cooking", "u25": 5, "u26": 2, "invActual": 12, "prom26": 0.3, "cobertura": 36.0, "riesgo": "Sobre-inventario"}, {"cod": "DRCB72", "desc": "72\" Refrigerated chef base", "cat": "Refrigeration", "u25": 4, "u26": 2, "invActual": 4, "prom26": 0.3, "cobertura": 12.0, "riesgo": "OK"}, {"cod": "GES-040-014 (DRR24-4B-NG)", "desc": "Range 4 burner 18\" oven 24\" wide - Natural Gas", "cat": "Cooking", "u25": 0, "u26": 6, "invActual": 14, "prom26": 1.0, "cobertura": 14.0, "riesgo": "Sobre-inventario"}, {"cod": "GPPL-02-01 (DRGM24X-LP)", "desc": "24\" Griddle manual 3/4\" plate - Propane", "cat": "Cooking", "u25": 3, "u26": 3, "invActual": 22, "prom26": 0.5, "cobertura": 44.0, "riesgo": "Sobre-inventario"}, {"cod": "BD-2648 (DRES3048)", "desc": "4' Equipment Stand", "cat": "Cooking", "u25": 5, "u26": 9, "invActual": 20, "prom26": 1.5, "cobertura": 13.3, "riesgo": "Sobre-inventario"}, {"cod": "DRSP36-15M", "desc": "36\" Sandwich or salad prep table with 15 pans Mega Top", "cat": "Refrigeration", "u25": 2, "u26": 3, "invActual": 8, "prom26": 0.5, "cobertura": 16.0, "riesgo": "Sobre-inventario"}, {"cod": "GFR-540-09 (DRF75-LP)", "desc": "75 lbs. Three tube gas fryer - Propane Gas", "cat": "Cooking", "u25": 0, "u26": 5, "invActual": 20, "prom26": 0.8, "cobertura": 24.0, "riesgo": "Sobre-inventario"}, {"cod": "DRUC72R", "desc": "72\" Undercounter refrigerator with three solid steel doors", "cat": "Refrigeration", "u25": 1, "u26": 3, "invActual": 16, "prom26": 0.5, "cobertura": 32.0, "riesgo": "Sobre-inventario"}, {"cod": "DRUC60R", "desc": "60\" Undercounter refrigerator with two solid steel doors", "cat": "Refrigeration", "u25": 3, "u26": 1, "invActual": 4, "prom26": 0.2, "cobertura": 24.0, "riesgo": "Sobre-inventario"}, {"cod": "DRWT48F", "desc": "48\" Worktop freezer with two solid steel doors", "cat": "Refrigeration", "u25": 1, "u26": 1, "invActual": 8, "prom26": 0.2, "cobertura": 48.0, "riesgo": "Sobre-inventario"}, {"cod": "DRUC60F", "desc": "60\" Undercounter freezer with two solid steel doors", "cat": "Refrigeration", "u25": 2, "u26": 2, "invActual": 21, "prom26": 0.3, "cobertura": 63.0, "riesgo": "Sobre-inventario"}, {"cod": "GNAS-03-00 (DRCBR36-NG)", "desc": "36\" Charbroiler with three burners - Natural Gas", "cat": "Cooking", "u25": 1, "u26": 3, "invActual": 19, "prom26": 0.5, "cobertura": 38.0, "riesgo": "Sobre-inventario"}, {"cod": "GPPL-04-01 (DRGM48X-LP)", "desc": "48\" Griddle manual 3/4\" plate - Propane", "cat": "Cooking", "u25": 3, "u26": 1, "invActual": 4, "prom26": 0.2, "cobertura": 24.0, "riesgo": "Sobre-inventario"}, {"cod": "GPAS-04-00 (DRCBR48-LP)", "desc": "48\" Charbroiler with four burners - Propane", "cat": "Cooking", "u25": 2, "u26": 2, "invActual": 9, "prom26": 0.3, "cobertura": 27.0, "riesgo": "Sobre-inventario"}, {"cod": "BD-2612 (DRES3012)", "desc": "1' Equipment Base", "cat": "Cooking", "u25": 3, "u26": 2, "invActual": 7, "prom26": 0.3, "cobertura": 21.0, "riesgo": "Sobre-inventario"}, {"cod": "GNFO-02-VLH (DRSPR2V)", "desc": "Stock Pot Range - 2 burners vertical natural gas", "cat": "Cooking", "u25": 0, "u26": 3, "invActual": 18, "prom26": 0.5, "cobertura": 36.0, "riesgo": "Sobre-inventario"}, {"cod": "SCL2-36-E-HC (DRSP36-10)", "desc": "36\" Sandwich or salad prep table with 10 pans", "cat": "Refrigeration", "u25": 0, "u26": 3, "invActual": null, "prom26": 0.5, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "GNPL-03-00 (DRGM36-NG)", "desc": "36\" Griddle manual 1/2\" plate - Natural Gas", "cat": "Cooking", "u25": 3, "u26": 0, "invActual": 36, "prom26": 0, "cobertura": null, "riesgo": "Sin demanda"}, {"cod": "GNFO-01-LH (DRSPR1)", "desc": "Stock Pot Range - 1 burner natural gas", "cat": "Cooking", "u25": 2, "u26": 1, "invActual": 9, "prom26": 0.2, "cobertura": 54.0, "riesgo": "Sobre-inventario"}, {"cod": "DRSP60-16", "desc": "60\" Sandwich or salad prep table with 16 pans", "cat": "Refrigeration", "u25": 0, "u26": 3, "invActual": 6, "prom26": 0.5, "cobertura": 12.0, "riesgo": "OK"}, {"cod": "DRPP49", "desc": "49\" Pizza prep table with one solid door", "cat": "Refrigeration", "u25": 3, "u26": 0, "invActual": 10, "prom26": 0, "cobertura": null, "riesgo": "Sin demanda"}, {"cod": "DRWT27R", "desc": "27\" Worktop refrigerator with one solid steel door", "cat": "Refrigeration", "u25": 1, "u26": 2, "invActual": 15, "prom26": 0.3, "cobertura": 45.0, "riesgo": "Sobre-inventario"}, {"cod": "GNPL-02-00 (DRGM24-NG)", "desc": "24\" Griddle manual 1/2\" plate - Natural Gas", "cat": "Cooking", "u25": 2, "u26": 0, "invActual": 13, "prom26": 0, "cobertura": null, "riesgo": "Sin demanda"}, {"cod": "DRSP72-18", "desc": "72\" Sandwich or salad prep table with 18 pans", "cat": "Refrigeration", "u25": 1, "u26": 1, "invActual": 21, "prom26": 0.2, "cobertura": 126.0, "riesgo": "Sobre-inventario"}, {"cod": "CO-1150", "desc": "Basket for 40 lb Fryer.- red handle", "cat": "Cooking Parts", "u25": 0, "u26": 2, "invActual": null, "prom26": 0.3, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "CO-4024", "desc": "LP Orifice #48 for Stock Pot Range", "cat": "Cooking Parts", "u25": 0, "u26": 2, "invActual": null, "prom26": 0.3, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "BD-2612 (DRES3012)", "desc": "1' Equipment Base", "cat": "Cooking Parts", "u25": 3, "u26": 2, "invActual": 7, "prom26": 0.3, "cobertura": 21.0, "riesgo": "Sobre-inventario"}, {"cod": "DRCB60", "desc": "60\" Refrigerated chef base", "cat": "Refrigeration", "u25": 2, "u26": 0, "invActual": 9, "prom26": 0, "cobertura": null, "riesgo": "Sin demanda"}, {"cod": "DRCB52", "desc": "52\" Refrigerated chef base", "cat": "Refrigeration", "u25": 0, "u26": 2, "invActual": 16, "prom26": 0.3, "cobertura": 48.0, "riesgo": "Sobre-inventario"}, {"cod": "17649490043", "desc": "Temp Sensor Refrigeration/ Freezer- Measure temp from the thermostate", "cat": "Refrigeration Parts", "u25": 0, "u26": 1, "invActual": null, "prom26": 0.2, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "CO-3080", "desc": "Robert Shaw Thermostat for Fryers", "cat": "Cooking Parts", "u25": 0, "u26": 1, "invActual": null, "prom26": 0.2, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "DRBB60GS", "desc": "60\" Back bar with two sliding glass doors with 24\"in depth", "cat": "Refrigeration", "u25": 1, "u26": 0, "invActual": 18, "prom26": 0, "cobertura": null, "riesgo": "Sin demanda"}, {"cod": "DRBB60GH", "desc": "60\" Back bar with two hinged glass doors with 24\" in depth.", "cat": "Refrigeration", "u25": 0, "u26": 1, "invActual": 3, "prom26": 0.2, "cobertura": 18.0, "riesgo": "Sobre-inventario"}, {"cod": "DRBB48GS", "desc": "48\" Back bar with two sliding glass doors with 24\"in depth.", "cat": "Refrigeration", "u25": 0, "u26": 1, "invActual": 10, "prom26": 0.2, "cobertura": 60.0, "riesgo": "Sobre-inventario"}, {"cod": "DRBB48GH", "desc": "48\" Back bar with two hinged glass doors with 24\" in depth.", "cat": "Refrigeration", "u25": 1, "u26": 0, "invActual": 4, "prom26": 0, "cobertura": null, "riesgo": "Sin demanda"}, {"cod": "DR72F (DR81F)", "desc": "72 ft3 Bottom mounted triple solid steel door freezer", "cat": "Refrigeration", "u25": 0, "u26": 1, "invActual": 5, "prom26": 0.2, "cobertura": 30.0, "riesgo": "Sobre-inventario"}, {"cod": "DR45MGHR (DR53MGHR)", "desc": "45 ft3 Refrigerator merchandiser with two hinged glass door", "cat": "Refrigeration", "u25": 0, "u26": 1, "invActual": 10, "prom26": 0.2, "cobertura": 60.0, "riesgo": "Sobre-inventario"}, {"cod": "CO-1002", "desc": "Nickeled Heat Plate- for (40lb) fryer", "cat": "Cooking Parts", "u25": 0, "u26": 1, "invActual": null, "prom26": 0.2, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "DRBB72GS", "desc": "72\" Back bar with three sliding glass doors with 24\"in depth", "cat": "Refrigeration", "u25": 0, "u26": 1, "invActual": 14, "prom26": 0.2, "cobertura": 84.0, "riesgo": "Sobre-inventario"}, {"cod": "DRWT27F", "desc": "27\" Worktop freezer with one solid steel door", "cat": "Refrigeration", "u25": 0, "u26": 0, "invActual": 8, "prom26": 0, "cobertura": null, "riesgo": "Sin demanda"}, {"cod": "DRSP60-24M", "desc": "60\" Sandwich or salad prep table with 24 pans Mega Top", "cat": "Refrigeration", "u25": 0, "u26": 1, "invActual": 16, "prom26": 0.2, "cobertura": 96.0, "riesgo": "Sobre-inventario"}, {"cod": "DRDK23", "desc": "23\" Direct draw beer dispenser with a single tower single tap", "cat": "Refrigeration", "u25": 1, "u26": 0, "invActual": 10, "prom26": 0, "cobertura": null, "riesgo": "Sin demanda"}, {"cod": "DRPP70", "desc": "70\" Pizza prep table with two solid doors", "cat": "Refrigeration", "u25": 1, "u26": 0, "invActual": 3, "prom26": 0, "cobertura": null, "riesgo": "Sin demanda"}, {"cod": "GNPA-600-V (DRHP36-NG)", "desc": "36\" Hotplate 6 burners - Natural Gas", "cat": "Cooking", "u25": 1, "u26": 0, "invActual": 24, "prom26": 0, "cobertura": null, "riesgo": "Sin demanda"}, {"cod": "GNAS-02-00 (DRCBR24-NG)", "desc": "24\" Charbroiler with two burners - Natural Gas", "cat": "Cooking", "u25": 1, "u26": 0, "invActual": 10, "prom26": 0, "cobertura": null, "riesgo": "Sin demanda"}, {"cod": "XR02CX - 4N0C1", "desc": "Controller/Thermostat (17709030003) - Refrigeration- for Salad Prep, Pizza Prep, Chef Base- DRSP8\"-18\" DRSP12M\"-27M\"/ DRPP44\"-92\" /DRCB36\"-72\"", "cat": "Refrigeration Parts", "u25": 0, "u26": 1, "invActual": null, "prom26": 0.2, "cobertura": null, "riesgo": "Sin dato"}, {"cod": "XR06CX - 4N0C1", "desc": "Controller/Thermostat (17709030007) - Freezers- for Freezers, Mechandisers Freezers, Undercounters Freezers- DR29F-DR81F/ All- DRM(Ref./Fre.) / druc27f- druc72F", "cat": "Refrigeration Parts", "u25": 0, "u26": 0, "invActual": null, "prom26": 0, "cobertura": null, "riesgo": "Sin dato"}]};
+const shortName = s => s.length>40 ? s.slice(0,39)+'…' : s;
+const catPill = c => { const cc=(c||'').toLowerCase(); const cls=cc.includes('refrig')?'refr':'cook'; return '<span class="pill '+cls+'">'+c+'</span>'; };
+function riskPill(r){
+  if(r==='Agotado') return '<span class="pill out">Agotado</span>';
+  if(r==='Reponer') return '<span class="pill buy">Reponer</span>';
+  if(r==='OK') return '<span class="pill ok">OK</span>';
+  if(r&&r.includes('Sobre')) return '<span class="pill over">Sobre-inv.</span>';
+  return '<span class="pill no">'+(r||'—')+'</span>';
+}
+/* helper: encabezado ordenable */
+function thc(k,label,num,st){const ar=st.k===k?(st.dir==='asc'?' ▲':' ▼'):'';return `<th class="${num?'r':''}" data-k="${k}"${num?' data-num="1"':''}>${label}<span style="color:var(--clay)">${ar}</span></th>`;}
+function sortRows(rows,st){
+  return [...rows].sort((a,b)=>{let x=a[st.k],y=b[st.k];
+    const sx=(typeof x==='string'||typeof y==='string');
+    if(sx){x=(''+(x==null?'':x)).toLowerCase();y=(''+(y==null?'':y)).toLowerCase();}
+    else{if(x==null)x=-Infinity;if(y==null)y=-Infinity;}
+    return x<y?(st.dir==='asc'?-1:1):x>y?(st.dir==='asc'?1:-1):0;});
+}
+function bindSort(tableId,st,fn){
+  document.querySelectorAll('#'+tableId+' th[data-k]').forEach(th=>{th.style.cursor='pointer';
+    th.onclick=()=>{const k=th.dataset.k; if(st.k===k)st.dir=st.dir==='asc'?'desc':'asc'; else{st.k=k;st.dir=th.dataset.num?'desc':'asc';} fn();};});
+}
+
+function renderInvKpis(){
+  const r=FT.resumen;
+  const runrate=Math.round(r.u2026H1*2), crec=Math.round((runrate/r.u2025-1)*100);
+  const cards=[
+    {a:'var(--clay)',l:'Unidades FT 2026 (ene–jun)',v:r.u2026H1.toLocaleString('en-US'),s:'vs '+r.u2025.toLocaleString('en-US')+' en todo 2025'},
+    {a:'var(--slate)',l:'Clientes Food Truck',v:r.clientesFT,s:'20 activos · 1 sin historial'},
+    {a:'var(--sage)',l:'Demanda jul–dic',v:r.forecastJulDic.toLocaleString('en-US'),s:'forecast Drago (2° semestre)'},
+    {a:'var(--gold)',l:'A comprar',v:r.unidadesComprar,s:'para no quebrar stock'},
+  ];
+  document.getElementById('invKpis').innerHTML=cards.map(c=>
+    `<div class="kpi" style="--a:${c.a}"><div class="lbl">${c.l}</div><div class="val num">${c.v}</div><div class="sub">${c.s}</div></div>`).join('');
+}
+
+function renderGrowth(){
+  const r=FT.resumen, d=[['2025',r.u2025],['2026*',r.u2026H1]];
+  const mx=Math.max(...d.map(x=>x[1]));
+  document.getElementById('growBars').innerHTML=d.map(([y,v])=>{
+    const h=Math.max(v/mx*100,3);
+    return `<div class="gb"><div class="gv num">${v.toLocaleString('en-US')}</div><div class="bar" style="height:${h}%"></div><div class="gl">${y}</div></div>`;
+  }).join('');
+}
+
+function renderAlerts(){
+  const out=FT.inventario.filter(x=>x.riesgo==='Agotado');
+  const rep=FT.inventario.filter(x=>x.riesgo==='Reponer');
+  const buy=FT.forecast.filter(x=>x.comprar==='Sí').length;
+  let h='';
+  out.forEach(x=>{ h+=`<div class="alert-row"><span class="ico">🚨</span><div class="txt"><b>${x.cod}</b> — ${shortName(x.desc)} · <b>agotado (0 en stock)</b> con demanda activa (${x.u26} vendidas en 2026).</div></div>`; });
+  rep.forEach(x=>{ h+=`<div class="alert-row" style="background:var(--yellow-bg);border-color:var(--gold-bg)"><span class="ico">⚠️</span><div class="txt"><b>${x.cod}</b> — ${shortName(x.desc)} · quedan <b>${x.invActual} u.</b> = solo <b>${x.cobertura} meses</b> de cobertura al ritmo 2026. Reponer pronto.</div></div>`; });
+  h+=`<div class="alert-row" style="background:var(--sage-bg);border-color:var(--sage-bg)"><span class="ico">✅</span><div class="txt"><b>${buy} de ${FT.forecast.length}</b> productos top requieren compra este semestre (${FT.resumen.unidadesComprar} u.). Ningún cliente del segmento en riesgo de churn.</div></div>`;
+  document.getElementById('invAlerts').innerHTML=h;
+}
+
+let fcSort={k:'faltante',dir:'desc'}, fcSearch='', fcFilter='all';
+function renderForecast(){
+  let rows=FT.forecast.filter(x=>{
+    if(fcSearch && !((x.cod+' '+x.modelo).toLowerCase().includes(fcSearch))) return false;
+    if(fcFilter==='buy') return x.comprar==='Sí';
+    if(fcFilter==='cook') return /cocc/i.test(x.cat);
+    if(fcFilter==='refr') return /refr/i.test(x.cat);
+    return true;
+  });
+  rows=sortRows(rows,fcSort);
+  let h='<thead><tr>'+thc('cod','Código',0,fcSort)+thc('modelo','Modelo',0,fcSort)+thc('cat','Cat.',0,fcSort)
+    +thc('promReal','Prom. 2026',1,fcSort)+thc('forecastMens','Forecast/mes',1,fcSort)+thc('totalJulDic','Demanda Jul–Dic',1,fcSort)
+    +thc('invActual','Inv. actual',1,fcSort)+thc('faltante','Faltante 6m',1,fcSort)+thc('comprar','¿Comprar?',0,fcSort)+'</tr></thead><tbody>';
+  rows.forEach(x=>{
+    const pill = x.comprar==='Sí' ? '<span class="pill buy">Comprar</span>' : '<span class="pill no">No</span>';
+    h+=`<tr><td><b>${x.cod}</b></td><td>${shortName(x.modelo)}</td><td>${catPill(x.cat)}</td><td class="r num">${x.promReal}</td><td class="r num">${x.forecastMens}</td><td class="r num">${x.totalJulDic}</td><td class="r num">${x.invActual}</td><td class="r num"><b>${x.faltante}</b></td><td>${pill}</td></tr>`;
+  });
+  document.getElementById('fcTable').innerHTML=h+'</tbody>';
+  document.getElementById('fcCount').textContent=rows.length+' de '+FT.forecast.length;
+  bindSort('fcTable',fcSort,renderForecast);
+}
+
+function chartFtCli(){
+  const top=FT.clientes.filter(c=>c.u26>0).sort((a,b)=>b.u26-a.u26).slice(0,10);
+  const labels=top.map(c=>c.cliente), vals=top.map(c=>c.u26);
+  const colors=vals.map((_,i)=>{const t=top.length>1?i/(top.length-1):0;const l=(a,b)=>Math.round(a+(b-a)*t);return `rgb(${l(70,94)},${l(112,138)},${l(124,102)})`;});
+  new Chart(document.getElementById('chFtCli'),{
+    type:'bar',
+    data:{labels,datasets:[{data:vals,backgroundColor:colors,borderRadius:5}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x.toLocaleString('en-US')+' unidades en 2026'}}},
+      scales:{x:{beginAtZero:true,ticks:{font:{size:12.5}},grid:{color:'#EAE4D6'}},
+        y:{grid:{display:false},ticks:{font:{size:12},callback:function(v){const l=this.getLabelForValue(v);return l.length>30?l.slice(0,29)+'…':l;}}}}}
+  });
+}
+
+function renderAcel(){
+  const data=FT.aceleracion.filter(x=>typeof x.u26==='number');
+  let h='<thead><tr><th>Cliente</th><th class="r">Unid. 2025</th><th class="r">2026 (ene–jun)</th><th class="r">Run-rate 2026</th><th class="r">Crecimiento</th></tr></thead><tbody>';
+  data.forEach(x=>{
+    h+=`<tr><td><b>${x.cliente}</b></td><td class="r num">${x.u25}</td><td class="r num">${x.u26}</td><td class="r num">${x.runrate}</td><td class="r"><span class="pill buy">${x.crec}</span></td></tr>`;
+  });
+  document.getElementById('acelTable').innerHTML=h+'</tbody>';
+}
+
+let prodSort={k:'u26',dir:'desc'}, prodSearch='';
+function renderProd(){
+  let rows=FT.productos.filter(x=>!prodSearch||((x.cod+' '+x.desc).toLowerCase().includes(prodSearch)));
+  rows=sortRows(rows,prodSort);
+  let h='<thead><tr>'+thc('cod','Código',0,prodSort)+thc('desc','Descripción',0,prodSort)+thc('cat','Cat.',0,prodSort)
+    +thc('u25','2025',1,prodSort)+thc('u26','2026',1,prodSort)+thc('clientes','Clientes',1,prodSort)+thc('ordenes','Órdenes',1,prodSort)+'</tr></thead><tbody>';
+  rows.forEach(x=>{
+    h+=`<tr><td><b>${x.cod}</b></td><td>${shortName(x.desc)}</td><td>${catPill(x.cat)}</td><td class="r num">${x.u25}</td><td class="r num"><b>${x.u26}</b></td><td class="r num">${x.clientes}</td><td class="r num">${x.ordenes}</td></tr>`;
+  });
+  document.getElementById('prodTable').innerHTML=h+'</tbody>';
+  document.getElementById('prodCount').textContent=rows.length+' de '+FT.productos.length;
+  bindSort('prodTable',prodSort,renderProd);
+}
+
+let cliSort={k:'u26',dir:'desc'}, cliSearchT='';
+function renderCli(){
+  let rows=FT.clientes.filter(c=>!cliSearchT||(c.cliente.toLowerCase().includes(cliSearchT)||c.ubic.toLowerCase().includes(cliSearchT)));
+  rows=sortRows(rows,cliSort);
+  let h='<thead><tr>'+thc('cliente','Cliente',0,cliSort)+thc('ubic','Ubicación',0,cliSort)
+    +thc('u25','2025',1,cliSort)+thc('u26','2026',1,cliSort)+thc('ordenes','Órdenes',1,cliSort)
+    +thc('prods','Prod. dist.',1,cliSort)+thc('ultima','Última compra',0,cliSort)+thc('dias','Días s/compra',1,cliSort)+'</tr></thead><tbody>';
+  rows.forEach(c=>{
+    const d=c.dias, dtxt=d==null?'—':(d<0?'—':d);
+    const dcol=(typeof d==='number'&&d>35)?'style="color:var(--neg);font-weight:700"':'';
+    h+=`<tr><td><b>${c.cliente}</b></td><td>${c.ubic}</td><td class="r num">${c.u25}</td><td class="r num"><b>${c.u26}</b></td><td class="r num">${c.ordenes}</td><td class="r num">${c.prods}</td><td>${c.ultima}</td><td class="r num" ${dcol}>${dtxt}</td></tr>`;
+  });
+  document.getElementById('cliTable').innerHTML=h+'</tbody>';
+  document.getElementById('cliCount').textContent=rows.length+' clientes';
+  document.getElementById('cliFtScope').textContent='21 clientes · '+FT.resumen.u2026H1.toLocaleString('en-US')+' unidades en 2026';
+  bindSort('cliTable',cliSort,renderCli);
+}
+
+let stkSort={k:'u26',dir:'desc'}, stkSearchT='', stkFilterV='all';
+function renderStk(){
+  let rows=FT.inventario.filter(x=>{
+    if(stkSearchT && !((x.cod+' '+x.desc).toLowerCase().includes(stkSearchT))) return false;
+    if(stkFilterV==='all') return true;
+    if(stkFilterV==='Agotado') return x.riesgo==='Agotado';
+    if(stkFilterV==='Reponer') return x.riesgo==='Reponer';
+    if(stkFilterV==='OK') return x.riesgo==='OK';
+    if(stkFilterV==='Sobre') return x.riesgo.includes('Sobre');
+    if(stkFilterV==='Sin') return x.riesgo.includes('Sin');
+    return true;
+  });
+  rows=sortRows(rows,stkSort);
+  let h='<thead><tr>'+thc('cod','Código',0,stkSort)+thc('desc','Descripción',0,stkSort)+thc('cat','Cat.',0,stkSort)
+    +thc('u25','2025',1,stkSort)+thc('u26','Vend. 2026',1,stkSort)+thc('invActual','Inv. actual',1,stkSort)
+    +thc('prom26','Prom./mes 2026',1,stkSort)+thc('cobertura','Cobertura (m)',1,stkSort)+thc('riesgo','Riesgo',0,stkSort)+'</tr></thead><tbody>';
+  rows.forEach(x=>{
+    const cob = x.cobertura==null?'—':(x.cobertura>99?'99+':x.cobertura);
+    h+=`<tr><td><b>${x.cod}</b></td><td>${shortName(x.desc)}</td><td>${catPill(x.cat)}</td><td class="r num">${x.u25}</td><td class="r num"><b>${x.u26}</b></td><td class="r num">${x.invActual==null?'—':x.invActual}</td><td class="r num">${x.prom26==null?'—':x.prom26}</td><td class="r num">${cob}</td><td>${riskPill(x.riesgo)}</td></tr>`;
+  });
+  document.getElementById('stkTable').innerHTML=h+'</tbody>';
+  document.getElementById('invScope').textContent=rows.length+' de 95 productos';
+  bindSort('stkTable',stkSort,renderStk);
+}
+
+function renderInventarioTab(){
+  renderInvKpis(); renderGrowth(); renderAlerts(); renderForecast();
+  renderAcel(); renderProd(); renderCli(); renderStk();
+}
+document.getElementById('fcSearch').addEventListener('input',e=>{fcSearch=e.target.value.trim().toLowerCase();renderForecast();});
+document.getElementById('fcFilter').addEventListener('change',e=>{fcFilter=e.target.value;renderForecast();});
+document.getElementById('prodSearch').addEventListener('input',e=>{prodSearch=e.target.value.trim().toLowerCase();renderProd();});
+document.getElementById('cliSearch').addEventListener('input',e=>{cliSearchT=e.target.value.trim().toLowerCase();renderCli();});
+document.getElementById('stkSearch').addEventListener('input',e=>{stkSearchT=e.target.value.trim().toLowerCase();renderStk();});
+document.getElementById('stkFilter').addEventListener('change',e=>{stkFilterV=e.target.value;renderStk();});
+
+
+/* ===== Cambio de pestañas ===== */
+let ftRendered=false, ftChart=false;
+function switchTab(name){
+  document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.getElementById('tabbtn-'+name).classList.add('on');
+  if(name==='inventario'){
+    if(!ftRendered){ renderInventarioTab(); ftRendered=true; }
+    if(!ftChart){ chartFtCli(); ftChart=true; }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+
+renderFixed();
+renderGeneral();
+fillCliProg();
+renderCliProg('');
+</script>
+</body>
+</html>
